@@ -15,7 +15,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import read_json, write_json, resolve_model, call_and_vote
+from vivify_core import read_json, attach_text, write_json, resolve_model, call_and_vote
 
 PROMPT = """You are classifying the authority source of a text unit — what power
 structure or trust source the communication draws on to be heard and believed.
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     tagged = run(inference)
 
@@ -100,3 +100,4 @@ if __name__ == "__main__":
 # llm: claude-opus-4-8 | 2026-06-24 | repos/vivify-operators/authority_operator.py | retry-on-invalid: run() uses call_and_validate() so a recoverable small-model miss is re-asked, not dropped as a missing dimension
 # llm: claude-opus-4-8 | 2026-06-24 | repos/vivify-operators/authority_operator.py | split result->logos mapping into parse() so logos_fused.py reuses it without re-calling the LLM (run = call_and_validate + parse); behavior unchanged
 # llm: claude-opus-5 | 2026-08-13 | repos/vivify-operators/authority_operator.py | parse() records _model beside _operator — which model produced the coordinate
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/authority_operator.py | stdin input: attach_text so raw_text_ref records get their private text

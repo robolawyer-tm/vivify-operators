@@ -54,7 +54,7 @@ import cooperative_operator
 import structural_operator
 import conflict_operator
 import tension_score
-from vivify_core import resolve_model, LLMUnavailable, CoordinateValidationError
+from vivify_core import resolve_model, LLMUnavailable, CoordinateValidationError, attach_text
 
 FIELD = ROOT / "inferences" / "field"
 
@@ -120,7 +120,7 @@ def main():
            "runs": []}
 
     for path in specimens:
-        inference = json.loads(path.read_text())
+        inference = attach_text(json.loads(path.read_text()))
         sid, case = inference["id"], inference.get("case_id")
         print(f"\n=== {sid}  {case}"
               f"{'  (canonical)' if inference.get('canonical') else ''} ===")
@@ -154,3 +154,4 @@ if __name__ == "__main__":
     main()
 
 # llm: claude-opus-5 | 2026-09-03 | repos/vivify-operators/session_stability.py | created — second-session re-read of the 4 legal field inferences (resonance/cooperative/structural direct, conflict against stored logos), store never written; answers whether the coordinates findings rest on are cross-session stable
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/session_stability.py | specimens: attach_text for raw_text_ref records

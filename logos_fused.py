@@ -26,7 +26,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import (read_json, write_json, llm_call_model, resolve_model,
+from vivify_core import (read_json, attach_text, write_json, llm_call_model, resolve_model,
                          collect_draws, mark_votes,
                          extract_json, validate_coordinates,
                          CoordinateValidationError, LLMUnavailable,
@@ -271,7 +271,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     try:
         tagged = run(inference)
@@ -295,3 +295,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-22 | repos/vivify-operators/logos_fused.py | social_field asks for two levels (events in grid/group/quadrant, the telling in telling_*); the new fields are required in the fused block via coordinates.json
 # llm: claude-opus-5-5 | 2026-10-22 | repos/vivify-operators/logos_fused.py | transmission asks for two levels (events in transmission, the text itself in telling_transmission); required in the fused block via coordinates.json
 # llm: claude-fable-5-2 | 2026-11-16 | repos/vivify-operators/logos_fused.py | _fused_vote replaces failed draws and marks a short vote (shared collect_draws / mark_votes)
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/logos_fused.py | stdin input: attach_text so raw_text_ref records get their private text

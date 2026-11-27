@@ -38,7 +38,7 @@ sys.path.insert(0, str(REPO / "lib"))
 os.environ.setdefault("PRIVACY_GATE", "off")          # public Innocence Project cases
 os.environ.setdefault("GEMINI_TIMEOUT", "300")        # 120s timed out on these packets
 os.environ.setdefault("GEMINI_503_RETRIES", "1")      # retried 503s spend the free quota
-from vivify_core import llm_call_model, LLMUnavailable, _write_usage
+from vivify_core import llm_call_model, LLMUnavailable, _write_usage, attach_text
 
 # gemini:  plain worker, free tier = 20 requests/day per model (14 calibration packets fit)
 # groq:    the panel model already used by web_research, a second model maker
@@ -152,7 +152,7 @@ CLOSING = ("\nEnd your answer with exactly these two lines:\n"
 
 def record(case):
     path = CASES[case][2]
-    paras = [p.strip() for p in json.loads(path.read_text())["raw_text"].split("\n\n") if p.strip()]
+    paras = [p.strip() for p in attach_text(json.loads(path.read_text()))["raw_text"].split("\n\n") if p.strip()]
     return "\n\n".join(paras)
 
 
@@ -436,3 +436,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-28 | repos/vivify-operators/experiments/round_trip/judge.py | fam2 experiment: fam1 with bond in the decoder input
 # llm: claude-opus-5-5 | 2026-10-28 | repos/vivify-operators/experiments/round_trip/judge.py | fam3 experiment: fam2 with ages and places stripped from bond roles
 # llm: claude-opus-5-5 | 2026-10-31 | repos/vivify-operators/experiments/round_trip/judge.py | fam4 experiment: four same-composition families (one daughter, one son), bond only in the decoder input
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/experiments/round_trip/judge.py | record(): attach_text for raw_text_ref records

@@ -13,7 +13,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import read_json, write_json, llm_call, extract_json
+from vivify_core import read_json, attach_text, write_json, llm_call, extract_json
 
 PROMPT = """You are reading functional coordinates that describe what a communication act does.
 The coordinates come from a theoretical analysis — your job is to translate them into one plain sentence
@@ -94,7 +94,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     tagged = run(inference)
 
@@ -104,3 +104,4 @@ if __name__ == "__main__":
         write_json(path, tagged)
         print(f"logos.narrative: {tagged['logos']['narrative']['text']}")
 # llm: claude-sonnet-4-6 | 2026-05-23 | repos/vivify-operators/logos_narrative.py | created — human-readable synthesis of all functional logos coordinates into one plain-English sentence
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/logos_narrative.py | stdin input: attach_text so raw_text_ref records get their private text

@@ -6,8 +6,16 @@ key paths without requiring a predefined schema. Structure emerges from data.
 """
 
 import json
+import os
 from collections import Counter, defaultdict
 from pathlib import Path
+
+# Third-party source text (e.g. Innocence Project case pages) lives outside the public repo.
+# A record holding "raw_text_ref" keeps only that pointer in its JSON; the text sits in
+# PRIVATE_TEXT_ROOT/<ref> on this machine. read_json attaches it, write_json detaches it,
+# so the text never reaches git while every operator still reads inference["raw_text"].
+PRIVATE_TEXT_ROOT = Path(os.environ.get("VIVIFY_PRIVATE_TEXT", Path.home() / "private_field"))
+TEXT_REF = "raw_text_ref"
 
 
 def autovivify():
@@ -44,6 +52,37 @@ def to_dict(obj):
     return obj
 
 
+def attach_text(data):
+    """Fill raw_text from the private file a record points to with raw_text_ref.
+
+    - No ref, or raw_text already present: returned unchanged
+    - Ref present but its file missing: FileNotFoundError, never an empty text
+      (an operator handed "" would tag an empty record without complaint)
+    """
+    if isinstance(data, dict) and data.get(TEXT_REF) and "raw_text" not in data:
+        src = PRIVATE_TEXT_ROOT / data[TEXT_REF]
+        if not src.exists():
+            raise FileNotFoundError(
+                f"raw_text for {data.get('id', '?')} is kept outside the repo at {src}, "
+                f"which is missing (set VIVIFY_PRIVATE_TEXT to its root)")
+        data["raw_text"] = src.read_text()
+    return data
+
+
+def detach_text(data, save=True):
+    """Return a copy for writing: raw_text goes to its private file, the JSON keeps the ref.
+
+    - save=False (dry runs): drop raw_text from the copy without touching the private file
+    """
+    if not (isinstance(data, dict) and data.get(TEXT_REF) and "raw_text" in data):
+        return data
+    dest = PRIVATE_TEXT_ROOT / data[TEXT_REF]
+    if save and (not dest.exists() or dest.read_text() != data["raw_text"]):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(data["raw_text"])
+    return {k: v for k, v in data.items() if k != "raw_text"}
+
+
 def write_json(path, data, indent=2, dry_run=False):
     """Write data to a JSON file, creating parent directories as needed.
 
@@ -55,11 +94,11 @@ def write_json(path, data, indent=2, dry_run=False):
     path = Path(path)
     if dry_run:
         print(f"[DRY RUN] would write to {path}:")
-        print(json.dumps(to_dict(data), indent=indent))
+        print(json.dumps(detach_text(to_dict(data), save=False), indent=indent))
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w") as f:
-        json.dump(to_dict(data), f, indent=indent)
+        json.dump(detach_text(to_dict(data)), f, indent=indent)
 
 
 def add_dry_run_arg(parser):
@@ -93,7 +132,7 @@ def read_json(path, missing_ok=False):
             return {}
         raise FileNotFoundError(f"no such JSON file: {path}")
     with open(path) as f:
-        return json.load(f)
+        return attach_text(json.load(f))
 
 
 class LLMUnavailable(RuntimeError):
@@ -1181,3 +1220,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-30 | repos/vivify-operators/lib/vivify_core.py | claude calls with no piped prompt get stdin=DEVNULL (the CLI waited 3 s for stdin on every non-terminal call)
 # llm: claude-opus-5-5 | 2026-11-07 | repos/vivify-operators/lib/vivify_core.py | spend cap: VIVIFY_BUDGET_USD + VIVIFY_BUDGET_SINCE refuse calls (BudgetExceeded) once logged cost_usd reaches the cap
 # llm: claude-fable-5-2 | 2026-11-16 | repos/vivify-operators/lib/vivify_core.py | collect_draws + mark_votes: a failed draw is replaced, a vote left short is marked `short` and never `unanimous` (was: 1 of 1 stored as unanimous); validate_coordinates gains the enum_maps kind so the bond sub-passes are gated on shape and size
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/lib/vivify_core.py | raw_text_ref: third-party text kept in ~/private_field, attached on read_json, detached on write_json

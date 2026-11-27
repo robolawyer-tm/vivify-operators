@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import (read_json, write_json, call_and_validate, modal_choice,
+from vivify_core import (read_json, attach_text, write_json, call_and_validate, modal_choice,
                          collect_draws, mark_votes,
                          categorical_signature, _vote_count,
                          CoordinateValidationError, LLMUnavailable)
@@ -327,7 +327,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     try:
         tagged = run(inference)
@@ -361,3 +361,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-16 | repos/vivify-operators/conflict_operator.py | counter_force_signals name who applies the force as well as who reverses it; self-reversal is recorded, not forbidden
 # llm: claude-opus-5-5 | 2026-10-16 | repos/vivify-operators/conflict_operator.py | counter_force records ON WHOM a force falls; only reversals for whoever the window bears on set the value (Sutton 3-4 read a co-defendant's clearance as taken_up)
 # llm: claude-fable-5-2 | 2026-11-16 | repos/vivify-operators/conflict_operator.py | vote_per_dimension replaces failed draws and marks a short vote (shared collect_draws / mark_votes)
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/conflict_operator.py | stdin input: attach_text so raw_text_ref records get their private text

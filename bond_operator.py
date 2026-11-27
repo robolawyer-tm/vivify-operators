@@ -62,7 +62,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import read_json, write_json, call_and_vote, call_and_validate, _vote_count
+from vivify_core import read_json, attach_text, write_json, call_and_vote, call_and_validate, _vote_count
 
 PROMPT = """You are reading the bonds between people, and the events that land on them.
 
@@ -504,7 +504,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     tagged = (add_via(inference) if args.via_only else add_ties(inference) if args.ties_only
               else add_tie_registered(inference) if args.tie_registered_only
@@ -529,3 +529,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-11-01 | repos/vivify-operators/bond_operator.py | step 4 tie_effects: effect voted per event and tie from the text, old effect withheld, unstated added; --ties-only backfill
 # llm: claude-opus-5-5 | 2026-11-02 | repos/vivify-operators/bond_operator.py | step 5: registered voted per tie, so a tie weighed with no event is seen; --tie-registered-only backfill
 # llm: claude-opus-5-5 | 2026-11-06 | repos/vivify-operators/bond_operator.py | --f-ties: steps 1 and 5 only (ties + per-tie registered) for the F follow-up run
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/bond_operator.py | stdin input: attach_text so raw_text_ref records get their private text

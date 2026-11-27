@@ -30,7 +30,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import read_json, write_json, call_and_vote
+from vivify_core import read_json, attach_text, write_json, call_and_vote
 
 PROMPT = """You are reading how an account of events was produced.
 
@@ -124,7 +124,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     tagged = run(inference)
 
@@ -136,3 +136,4 @@ if __name__ == "__main__":
 
 # llm: claude-opus-5-5 | 2026-10-17 | repos/vivify-operators/account_production_operator.py | created — mode coordinate (unmarked|mistaken|inflated|manufactured + signals), forced by the residue test; one dominant value, hardening deferred
 # llm: claude-opus-5-5 | 2026-10-17 | repos/vivify-operators/account_production_operator.py | supplied_by (outside_party|the_target|institution) and shaped_by (nobody|institution) for the main element: acceptance showed the field asks WHO made the account, not only its kind
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/account_production_operator.py | stdin input: attach_text so raw_text_ref records get their private text

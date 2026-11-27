@@ -15,7 +15,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import read_json, write_json, LLMUnavailable
+from vivify_core import read_json, attach_text, write_json, LLMUnavailable
 
 import cooperative_operator
 import act_type_operator
@@ -132,7 +132,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     try:
         tagged = run(inference, skip=args.skip)
@@ -149,3 +149,4 @@ if __name__ == "__main__":
 # llm: claude-sonnet-4-6 | 2026-05-22 | repos/vivify-inferences/logos_operator.py | created — runner chaining all seven functional logos operators with error isolation and summary output
 # llm: claude-sonnet-4-6 | 2026-05-23 | repos/vivify-operators/logos_operator.py | added logos_narrative as 8th operator; summary() prints narrative below coordinate line
 # llm: claude-opus-4-8 | 2026-06-15 | repos/vivify-operators/logos_operator.py | fail-fast on LLMUnavailable — abort inference instead of recording 8 identical errors; main exits 3
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/logos_operator.py | stdin input: attach_text so raw_text_ref records get their private text

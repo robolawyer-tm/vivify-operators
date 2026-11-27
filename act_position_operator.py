@@ -22,7 +22,7 @@ import argparse
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from vivify_core import read_json, write_json, call_and_vote
+from vivify_core import read_json, attach_text, write_json, call_and_vote
 
 PROMPT = """You are classifying a text unit's position relative to the events it describes.
 
@@ -91,7 +91,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     path = Path(args.file) if args.file else None
-    inference = read_json(path) if path else json.load(sys.stdin)
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
 
     tagged = run(inference)
 
@@ -102,3 +102,4 @@ if __name__ == "__main__":
         print(f"logos.act_position tagged: {tagged['logos']['act_position']['value']}")
 # llm: claude-fable-5 | 2026-07-17 | repos/vivify-operators/act_position_operator.py | created — within|about vantage coordinate, forced by three observed conflations (round-trip tier A, research-tops-tension, cross_scale about-links)
 # llm: claude-opus-5 | 2026-08-13 | repos/vivify-operators/act_position_operator.py | parse() records _model beside _operator — which model produced the coordinate
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/act_position_operator.py | stdin input: attach_text so raw_text_ref records get their private text
