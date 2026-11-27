@@ -6,6 +6,7 @@
   "description": "Emergent inference store \u2014 beneficial-outcome inferences organized by self-arising categories with no external taxonomy. 130 public inferences across emergent domains.",
   "url": "https://robolawyer-tm.github.io",
   "isAccessibleForFree": true,
+  "license": "https://creativecommons.org/licenses/by/4.0/",
   "publisher": {
     "@type": "Organization",
     "@id": "https://robolawyer-tm.github.io/#org",
@@ -21,6 +22,7 @@
         "@id": "https://robolawyer-tm.github.io/#catalog"
       },
       "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
       "creativeWorkStatus": "emergent",
       "keywords": [
         "aspirational_overclaim",
@@ -235,6 +237,7 @@
         "@id": "https://robolawyer-tm.github.io/#catalog"
       },
       "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
       "creativeWorkStatus": "emergent",
       "keywords": [
         "alternate_suspect_suppression",
@@ -439,6 +442,7 @@
         "@id": "https://robolawyer-tm.github.io/#catalog"
       },
       "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
       "creativeWorkStatus": "emergent",
       "keywords": [
         "applied_humanistics",
@@ -653,6 +657,7 @@
         "@id": "https://robolawyer-tm.github.io/#catalog"
       },
       "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
       "creativeWorkStatus": "emergent",
       "keywords": [
         "affective_field",

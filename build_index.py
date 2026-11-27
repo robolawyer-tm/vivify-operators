@@ -24,6 +24,7 @@ INFERENCES_DIR = Path("inferences")
 SITE_URL = "https://robolawyer-tm.github.io"
 PRIVATE_DOMAINS = {"private"}   # never published to the public JSON-LD surface
 JSONLD_FILE = INFERENCES_DIR / "discovery.jsonld"
+LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"  # public inferences are CC BY 4.0 (COPYRIGHT.md)
 
 
 def discover_domains(inferences_dir):
@@ -126,6 +127,7 @@ def to_jsonld(index, site_url=SITE_URL, exclude=PRIVATE_DOMAINS):
     - One Dataset per public domain (private domains excluded)
     - Each domain's emergent category tree becomes a DefinedTermSet
     - Domain descriptions default to deterministic text; reify voices can replace
+    - Catalog and every Dataset carry the CC BY 4.0 licence URL; private domains never appear
     - Returns a JSON-LD dict ready to serialize
     """
     catalog_id = f"{site_url}/#catalog"
@@ -148,6 +150,7 @@ def to_jsonld(index, site_url=SITE_URL, exclude=PRIVATE_DOMAINS):
             ),
             "isPartOf": {"@id": catalog_id},
             "isAccessibleForFree": True,
+            "license": LICENSE_URL,
             "creativeWorkStatus": "emergent",
             "keywords": seeds,
             "variableMeasured": {
@@ -176,6 +179,7 @@ def to_jsonld(index, site_url=SITE_URL, exclude=PRIVATE_DOMAINS):
         ),
         "url": site_url,
         "isAccessibleForFree": True,
+        "license": LICENSE_URL,
         "publisher": {"@type": "Organization", "@id": org_id, "name": "robolawyer-tm"},
         "dataset": datasets,
     }
@@ -242,3 +246,4 @@ if __name__ == "__main__":
 
 # llm: claude-opus-5 | 2026-09-13 | repos/vivify-operators/build_index.py | build() carries forward existing domains[*].voice when --voices is not passed — a voice is stored nowhere else, so a plain rebuild used to drop every one and the fear of that blocked routine index rebuilds
 # llm: claude-opus-5-5 | 2026-10-30 | repos/vivify-operators/build_index.py | read_json(..., missing_ok=True) where a missing file means empty (read_json now raises by default)
+# llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/build_index.py | JSON-LD: CC BY 4.0 licence URL on the catalog and every public Dataset
