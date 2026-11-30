@@ -1,0 +1,50 @@
+{
+  "id": "inf_dd81a9e2",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:25:01.908432+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The user is considering a new code repository for the ChatGPT helper, hosted outside GitHub, so the work can survive a possible future brand pivot. The proposed name is Dimensional Fields. The user is not committing to what ChatGPT will build. The working stance is to see what the model is good at, with the immediate interest being its semantic skills rather than code production.",
+  "left_keywords": [
+    "platform_independence",
+    "brand_pivot_resilience",
+    "work_durability",
+    "new_repository_creation",
+    "project_naming",
+    "dimensional_fields_identity",
+    "noncommittal_scope",
+    "exploratory_stance",
+    "capability_discovery",
+    "semantic_skill_focus",
+    "code_production_deprioritized"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "infrastructure_resilience": [
+      "platform_independence",
+      "brand_pivot_resilience",
+      "work_durability"
+    ],
+    "project_genesis": [
+      "new_repository_creation",
+      "project_naming",
+      "dimensional_fields_identity"
+    ],
+    "open_ended_exploration": [
+      "noncommittal_scope",
+      "exploratory_stance",
+      "capability_discovery"
+    ],
+    "semantic_priority": [
+      "semantic_skill_focus",
+      "code_production_deprioritized"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

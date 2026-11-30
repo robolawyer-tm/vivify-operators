@@ -1,0 +1,52 @@
+{
+  "id": "inf_edcc20c5",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:49:52.296546+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The photo work involved checking the page layout before publishing. Two layouts were checked and confirmed to look right before the content was uploaded. Fragments of the session suggest the requirements were that the images be visible and that a mouse-over interaction let viewers see more of each photo. After the upload, the user asked where the photos were, which suggests the published result or the photos' location was not yet clear to them.",
+  "left_keywords": [
+    "prepublish_verification",
+    "layout_validation",
+    "dual_layout_confirmation",
+    "image_visibility_requirement",
+    "hover_reveal_interaction",
+    "expanded_photo_view",
+    "content_upload",
+    "publication_completion",
+    "post_publish_uncertainty",
+    "asset_location_ambiguity",
+    "fragmentary_requirements"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "quality_assurance": [
+      "prepublish_verification",
+      "layout_validation",
+      "dual_layout_confirmation"
+    ],
+    "display_requirements": [
+      "image_visibility_requirement",
+      "hover_reveal_interaction",
+      "expanded_photo_view"
+    ],
+    "publishing_flow": [
+      "content_upload",
+      "publication_completion"
+    ],
+    "user_orientation_gap": [
+      "post_publish_uncertainty",
+      "asset_location_ambiguity"
+    ],
+    "evidence_quality": [
+      "fragmentary_requirements"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

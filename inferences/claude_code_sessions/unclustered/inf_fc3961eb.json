@@ -1,0 +1,55 @@
+{
+  "id": "inf_fc3961eb",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:56:17.047040+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Vivify is building a data-fusion method that borrows outcomes from outside longitudinal family studies to fill in the \"afterward\" that court records leave out. An omission count across published family court decisions found that only about 1\u20133% of cases record what happened to a child's ties after the order. The written record stops at the decision, so the project inventories donor studies that follow families over time. These include the Dutch study from Utrecht, Divorce in Flanders from KU Leuven, the German Family Panel (pairfam), the Australian Institute of Family Studies, Fragile Families (FFCWS), Otago, and Parkinson and Cashmore's relocation study in Sydney. Their outcomes are matched against court-derived ties, such as grandparent, parent and sibling ties, to estimate what probably happened next. Results are always labelled as estimates, for example \"families like this kept contact 40\u201370% of the time\".",
+  "left_keywords": [
+    "data_fusion_method",
+    "outcome_borrowing",
+    "post_order_gap",
+    "record_omission_rate",
+    "decision_endpoint_silence",
+    "longitudinal_donor_studies",
+    "cross_study_inventory",
+    "family_tie_matching",
+    "intergenerational_ties",
+    "probabilistic_estimation",
+    "estimate_labelling",
+    "uncertainty_transparency"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "missing_afterward": [
+      "post_order_gap",
+      "record_omission_rate",
+      "decision_endpoint_silence"
+    ],
+    "fusion_approach": [
+      "data_fusion_method",
+      "outcome_borrowing",
+      "family_tie_matching"
+    ],
+    "donor_evidence_base": [
+      "longitudinal_donor_studies",
+      "cross_study_inventory"
+    ],
+    "tie_continuity": [
+      "intergenerational_ties",
+      "family_tie_matching"
+    ],
+    "epistemic_honesty": [
+      "probabilistic_estimation",
+      "estimate_labelling",
+      "uncertainty_transparency"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

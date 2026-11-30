@@ -1,0 +1,56 @@
+{
+  "id": "inf_213ffb9e",
+  "version": "1.0",
+  "timestamp": "2026-11-03T22:58:50.059484+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The generator for tie readings was revised so its prose claims only what passed testing. It now says whether the reasoning weighs each relationship, and no longer says whether any single event was weighed. Vote counts were removed from the text. A relationship is called weighed or not weighed only when all three model votes agree; otherwise the reading says the record is split. The word \"restored\" was replaced with language saying time or care increased whenever nothing had previously cut the tie. These changes removed a misleading line implying courts ignored a child's stability, and they made the readings easier to understand. The generated readings remain a draft form, and any public version would be in the user's own words.",
+  "left_keywords": [
+    "claim_scope_discipline",
+    "tested_claims_only",
+    "relationship_level_assessment",
+    "event_level_claims_dropped",
+    "unanimity_threshold",
+    "split_record_disclosure",
+    "vote_count_removal",
+    "restoration_framing_correction",
+    "misleading_implication_removed",
+    "child_stability_misrepresentation",
+    "readability_gain",
+    "draft_status",
+    "authorial_ownership"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "evidentiary_honesty": [
+      "claim_scope_discipline",
+      "tested_claims_only",
+      "event_level_claims_dropped"
+    ],
+    "consensus_gating": [
+      "unanimity_threshold",
+      "split_record_disclosure",
+      "vote_count_removal",
+      "relationship_level_assessment"
+    ],
+    "language_correction": [
+      "restoration_framing_correction",
+      "misleading_implication_removed",
+      "child_stability_misrepresentation"
+    ],
+    "reader_clarity": [
+      "readability_gain"
+    ],
+    "provisional_voice": [
+      "draft_status",
+      "authorial_ownership"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

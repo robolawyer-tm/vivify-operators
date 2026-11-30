@@ -1,0 +1,50 @@
+{
+  "id": "inf_8ff109ec",
+  "version": "1.0",
+  "timestamp": "2026-11-18T18:38:11.489371+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Screening methodology relied on several bias guards. Each decision's result was masked so the parent's stance could be coded before the outcome was seen. Early sightings were flagged openly, as when the mask missed the word \"denying\". Predictions were written in advance in a PREDICTIONS.md file. All codes were recorded in a codes file. The pre-registered guess of 50 or more Pennsylvania claims proved about four times too high, because the CourtListener search mostly pulled in criminal, child-protection and adoption cases. Data collection was also limited by CourtListener's hourly and daily rate caps, so the screen was written with the late opinions marked pending.",
+  "left_keywords": [
+    "outcome_masking",
+    "blind_stance_coding",
+    "mask_leakage_disclosure",
+    "preregistered_predictions",
+    "audit_trail_recording",
+    "overestimated_sample_yield",
+    "search_scope_contamination",
+    "off_target_case_types",
+    "rate_limit_constraint",
+    "incomplete_data_pending",
+    "methodological_transparency"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "bias_guarding": [
+      "outcome_masking",
+      "blind_stance_coding",
+      "mask_leakage_disclosure"
+    ],
+    "precommitment_and_documentation": [
+      "preregistered_predictions",
+      "audit_trail_recording",
+      "methodological_transparency"
+    ],
+    "prediction_miss": [
+      "overestimated_sample_yield",
+      "search_scope_contamination",
+      "off_target_case_types"
+    ],
+    "access_constraints": [
+      "rate_limit_constraint",
+      "incomplete_data_pending"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

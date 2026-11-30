@@ -1,0 +1,52 @@
+{
+  "id": "inf_23a45bc2",
+  "version": "1.0",
+  "timestamp": "2026-11-08T16:41:13.948765+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The one-off setup scripts copied into ~/bin and ~/sys_adm were removed because they had the account name, expiry date and repository list written directly into them. They were replaced with a permanent, reusable tool called agent_account in the sys_adm repository. It is built from the shell_template_exec template, takes the account name, expiry date and repositories as arguments, and keeps each agent's supporting files in their own folder. The tool can renew expiry, revoke a repository grant, and do a dry run that shows what it would change. Making account provisioning a parameterised, version-controlled tool instead of a scratch script means it can be repeated safely and audited.",
+  "left_keywords": [
+    "hardcoded_values_removal",
+    "oneoff_script_retirement",
+    "parameterised_provisioning",
+    "reusable_tooling",
+    "template_derived_build",
+    "per_agent_isolation",
+    "expiry_renewal",
+    "grant_revocation",
+    "dry_run_preview",
+    "version_controlled_infrastructure",
+    "safe_repeatability",
+    "auditability"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "scratch_script_retirement": [
+      "hardcoded_values_removal",
+      "oneoff_script_retirement"
+    ],
+    "tool_design": [
+      "parameterised_provisioning",
+      "reusable_tooling",
+      "template_derived_build",
+      "per_agent_isolation"
+    ],
+    "lifecycle_operations": [
+      "expiry_renewal",
+      "grant_revocation",
+      "dry_run_preview"
+    ],
+    "operational_governance": [
+      "version_controlled_infrastructure",
+      "safe_repeatability",
+      "auditability"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

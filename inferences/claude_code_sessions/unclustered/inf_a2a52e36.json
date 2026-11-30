@@ -1,0 +1,50 @@
+{
+  "id": "inf_a2a52e36",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:07:09.249513+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "CanLII's API cannot supply the corpus by itself because it returns metadata rather than full decision text, and CanLII's terms forbid bulk download from its website. The courts' own sites do not fill the gap either: Ontario's robots file disallows its decisions pages, British Columbia's site refuses automated access, and Alberta publishes only through CanLII. This access constraint led to seeking permission directly instead of scraping around the restrictions.",
+  "left_keywords": [
+    "metadata_only_access",
+    "full_text_gap",
+    "bulk_download_prohibition",
+    "corpus_acquisition_barrier",
+    "robots_exclusion",
+    "automated_access_refusal",
+    "single_publisher_dependency",
+    "jurisdictional_access_closure",
+    "permission_seeking",
+    "restraint_over_circumvention"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "api_insufficiency": [
+      "metadata_only_access",
+      "full_text_gap",
+      "corpus_acquisition_barrier"
+    ],
+    "contractual_limits": [
+      "bulk_download_prohibition"
+    ],
+    "court_site_closure": [
+      "robots_exclusion",
+      "automated_access_refusal",
+      "jurisdictional_access_closure"
+    ],
+    "intermediary_reliance": [
+      "single_publisher_dependency"
+    ],
+    "ethical_access_choice": [
+      "permission_seeking",
+      "restraint_over_circumvention"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

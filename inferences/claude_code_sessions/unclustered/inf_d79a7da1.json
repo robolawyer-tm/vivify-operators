@@ -1,0 +1,52 @@
+{
+  "id": "inf_d79a7da1",
+  "version": "1.0",
+  "timestamp": "2026-11-18T18:37:51.592748+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Courts protecting children's ties to wider family, such as grandparents and siblings, mostly do so indirectly, through the decision on where the child lives. Relatives who are not parties rarely get a channel of their own. This pattern was named ABSORBED: a relative's tie is routed through one parent's time and is kept or lost with that parent's case. Several British Columbia examples showed it. In one, paternal grandparents got one sentence in a relocation trial. In another, half-sisters' contact was argued only by a mother as part of her bid for more time, and the tie fell when she lost. A third case added a refinement. Routing through a parent costs the relative nothing when they live in that parent's home. It becomes harmful only when the parent is the obstacle or is absent. So ABSORBED is not harmful in itself.",
+  "left_keywords": [
+    "indirect_kinship_protection",
+    "residence_decision_proxy",
+    "nonparty_voicelessness",
+    "absorbed_pattern",
+    "parent_routed_tie",
+    "derivative_survival",
+    "relocation_marginalization",
+    "sibling_tie_collapse",
+    "co_residence_alignment",
+    "parental_obstruction_risk",
+    "parental_absence_risk",
+    "conditional_harm"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "indirect_protection": [
+      "indirect_kinship_protection",
+      "residence_decision_proxy",
+      "nonparty_voicelessness"
+    ],
+    "absorbed_mechanism": [
+      "absorbed_pattern",
+      "parent_routed_tie",
+      "derivative_survival"
+    ],
+    "case_illustrations": [
+      "relocation_marginalization",
+      "sibling_tie_collapse"
+    ],
+    "harm_conditions": [
+      "co_residence_alignment",
+      "parental_obstruction_risk",
+      "parental_absence_risk",
+      "conditional_harm"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

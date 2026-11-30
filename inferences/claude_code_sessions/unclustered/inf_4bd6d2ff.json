@@ -1,0 +1,52 @@
+{
+  "id": "inf_4bd6d2ff",
+  "version": "1.0",
+  "timestamp": "2026-11-27T21:17:46.660628+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The project develops methods for filling gaps in datasets that store functional data only as aggregates, without individual records. The goal is to estimate the most likely outcomes, with measured uncertainty, where follow-up information is missing. The motivating case is family court decisions about separations, whose real-world outcomes are rarely tracked. Longitudinal social surveys with no link to court records can describe the personal and social effects of similar separations, and so act as functional references for estimating what happens after court orders.",
+  "left_keywords": [
+    "aggregate_only_data",
+    "missing_individual_records",
+    "gap_imputation",
+    "outcome_estimation",
+    "quantified_uncertainty",
+    "missing_follow_up",
+    "family_court_separations",
+    "untracked_real_world_outcomes",
+    "longitudinal_survey_reference",
+    "unlinked_data_sources",
+    "post_order_effects",
+    "functional_proxy_inference"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "data_structure_limits": [
+      "aggregate_only_data",
+      "missing_individual_records",
+      "unlinked_data_sources"
+    ],
+    "estimation_method": [
+      "gap_imputation",
+      "outcome_estimation",
+      "quantified_uncertainty"
+    ],
+    "outcome_blindspot": [
+      "missing_follow_up",
+      "untracked_real_world_outcomes",
+      "family_court_separations"
+    ],
+    "reference_substitution": [
+      "longitudinal_survey_reference",
+      "functional_proxy_inference",
+      "post_order_effects"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "inf_2263a4ec",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:06:29.222416+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The residue experiment's bond-adding step was changed to pass only family roles, leaving out details such as ages and birth dates. This limits the relationship information added to a case to the role itself, which appears intended to keep the test focused on family relationships rather than incidental personal details.",
+  "left_keywords": [
+    "residue_experiment",
+    "bond_injection_step",
+    "role_only_input",
+    "family_role_signal",
+    "biographical_detail_exclusion",
+    "incidental_detail_removal",
+    "relationship_information_limit",
+    "minimal_relational_context",
+    "test_focus_preservation",
+    "inferred_design_intent"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "experimental_procedure": [
+      "residue_experiment",
+      "bond_injection_step"
+    ],
+    "relational_signal": [
+      "role_only_input",
+      "family_role_signal"
+    ],
+    "data_reduction": [
+      "biographical_detail_exclusion",
+      "incidental_detail_removal"
+    ],
+    "context_scope": [
+      "relationship_information_limit",
+      "minimal_relational_context"
+    ],
+    "test_rationale": [
+      "test_focus_preservation",
+      "inferred_design_intent"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "inf_d61e6c53",
+  "version": "1.0",
+  "timestamp": "2026-11-28T18:01:58.924822+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The vivify-operators repository was hardened for licensing and copyright. The index generator now writes a licence field into the published JSON-LD discovery file. A COPYRIGHT document was added. The full raw_text was stripped from field inference files so source texts are no longer redistributed in the repo. The only remaining content is short one- or two-sentence quotes used as evidence in residue-experiment files, which the copyright notice explicitly excludes. A live check showed the deployed discovery file did not yet reflect the change, so deployment still needs to be verified separately from editing the source.",
+  "left_keywords": [
+    "licensing_hardening",
+    "copyright_compliance",
+    "license_metadata_embedding",
+    "source_text_removal",
+    "redistribution_avoidance",
+    "fair_use_quotation",
+    "evidentiary_excerpts",
+    "explicit_exclusion_notice",
+    "deployment_lag",
+    "source_deploy_divergence",
+    "verification_gap",
+    "live_state_check"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "legal_protection": [
+      "licensing_hardening",
+      "copyright_compliance",
+      "explicit_exclusion_notice"
+    ],
+    "metadata_provenance": [
+      "license_metadata_embedding",
+      "live_state_check"
+    ],
+    "content_minimization": [
+      "source_text_removal",
+      "redistribution_avoidance"
+    ],
+    "bounded_quotation": [
+      "fair_use_quotation",
+      "evidentiary_excerpts"
+    ],
+    "deployment_integrity": [
+      "deployment_lag",
+      "source_deploy_divergence",
+      "verification_gap"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

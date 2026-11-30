@@ -1,0 +1,48 @@
+{
+  "id": "inf_04010a42",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:06:39.272141+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A dedicated off-limits directory, ~/private_field/quarantine/, was proposed for unsupported and unsupportable data. The name was recommended because quarantine is already the project's word for material that must not leak into the field, and it covers both claims that might one day be checked and released and claims that never can be. It also follows the one-word lowercase naming rule, while held_out/ and outside/ were rejected because they already mean trial data kept back as a final test and outside readings that are extracted from.",
+  "left_keywords": [
+    "epistemic_quarantine",
+    "unsupported_claim_containment",
+    "field_contamination_guard",
+    "conditional_release_path",
+    "permanent_unverifiability",
+    "vocabulary_continuity",
+    "naming_convention_conformance",
+    "semantic_collision_avoidance",
+    "reserved_term_integrity",
+    "off_limits_boundary"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "containment_boundary": [
+      "epistemic_quarantine",
+      "off_limits_boundary",
+      "field_contamination_guard"
+    ],
+    "claim_verifiability": [
+      "unsupported_claim_containment",
+      "conditional_release_path",
+      "permanent_unverifiability"
+    ],
+    "naming_discipline": [
+      "vocabulary_continuity",
+      "naming_convention_conformance"
+    ],
+    "meaning_preservation": [
+      "semantic_collision_avoidance",
+      "reserved_term_integrity"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

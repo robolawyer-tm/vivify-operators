@@ -1,0 +1,55 @@
+{
+  "id": "inf_8820428f",
+  "version": "1.0",
+  "timestamp": "2026-11-27T21:18:40.842047+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "During NLSCYA variable selection, child Behavior Problems Index items were skipped, including the anxious/depressed subscale and the \"child is unhappy, sad, or depressed\" items, because the anxious/depressed raw scores already in the extract cover them. The young adult childhood adversity item asking whether the respondent lived with anyone depressed, mentally ill or suicidal before age 18 was optionally included. It gives a retrospective view of the household environment young adults grew up in, which could inform how household mental health relates to later outcomes.",
+  "left_keywords": [
+    "variable_selection",
+    "redundancy_avoidance",
+    "existing_subscale_coverage",
+    "behavior_problems_index",
+    "anxious_depressed_measure",
+    "childhood_adversity",
+    "household_mental_illness_exposure",
+    "retrospective_recall",
+    "optional_inclusion",
+    "household_environment",
+    "later_life_outcomes",
+    "intergenerational_mental_health_link"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "data_curation_logic": [
+      "variable_selection",
+      "redundancy_avoidance",
+      "optional_inclusion"
+    ],
+    "child_internalizing_measurement": [
+      "behavior_problems_index",
+      "anxious_depressed_measure",
+      "existing_subscale_coverage"
+    ],
+    "household_adversity_exposure": [
+      "childhood_adversity",
+      "household_mental_illness_exposure",
+      "household_environment"
+    ],
+    "retrospective_perspective": [
+      "retrospective_recall",
+      "household_environment"
+    ],
+    "developmental_outcome_inquiry": [
+      "later_life_outcomes",
+      "intergenerational_mental_health_link"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

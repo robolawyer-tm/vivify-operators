@@ -1,0 +1,52 @@
+{
+  "id": "inf_1a8ce9f6",
+  "version": "1.0",
+  "timestamp": "2026-11-20T06:30:58.864468+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The relay stream follows a message naming convention of date, sequence number, message type, author, and topic, for example 2026-11-18_001_note_claude_marketing_factcheck.md. Files are written to a hidden temporary file first and then put in place, so a half-written file is never visible. The first message posted this way was Claude's fact-check note on the dimensional fields marketing source document, which established the conversation directory as the place for review traffic between the agents.",
+  "left_keywords": [
+    "structured_naming_convention",
+    "message_metadata_encoding",
+    "chronological_sequencing",
+    "atomic_write_pattern",
+    "partial_state_invisibility",
+    "write_integrity",
+    "inaugural_message",
+    "factcheck_review",
+    "source_document_verification",
+    "conversation_directory_role",
+    "inter_agent_review_channel",
+    "protocol_establishment"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "naming_discipline": [
+      "structured_naming_convention",
+      "message_metadata_encoding",
+      "chronological_sequencing"
+    ],
+    "safe_publication": [
+      "atomic_write_pattern",
+      "partial_state_invisibility",
+      "write_integrity"
+    ],
+    "founding_precedent": [
+      "inaugural_message",
+      "protocol_establishment",
+      "conversation_directory_role"
+    ],
+    "review_function": [
+      "factcheck_review",
+      "source_document_verification",
+      "inter_agent_review_channel"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

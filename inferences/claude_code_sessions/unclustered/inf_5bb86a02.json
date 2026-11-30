@@ -1,0 +1,52 @@
+{
+  "id": "inf_5bb86a02",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:06:48.743837+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A directory name alone does not make data off limits, so two enforcement mechanisms were proposed for the quarantine. A README would state the rule that nothing inside is read by any pipeline, used as evidence, or published, and that anything moved out must record where it went and why. A memory note would ensure future sessions never glob the directory into a run or quote from it, making the boundary an explicit data-governance rule rather than a convention.",
+  "left_keywords": [
+    "naming_insufficiency",
+    "implicit_convention_failure",
+    "dual_enforcement",
+    "explicit_data_governance",
+    "quarantine_boundary",
+    "use_prohibition",
+    "pipeline_exclusion",
+    "exit_provenance",
+    "movement_justification",
+    "cross_session_persistence",
+    "future_session_constraint"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "convention_vs_rule": [
+      "naming_insufficiency",
+      "implicit_convention_failure",
+      "explicit_data_governance"
+    ],
+    "enforcement_design": [
+      "dual_enforcement",
+      "quarantine_boundary"
+    ],
+    "data_isolation": [
+      "use_prohibition",
+      "pipeline_exclusion"
+    ],
+    "traceable_removal": [
+      "exit_provenance",
+      "movement_justification"
+    ],
+    "session_continuity": [
+      "cross_session_persistence",
+      "future_session_constraint"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

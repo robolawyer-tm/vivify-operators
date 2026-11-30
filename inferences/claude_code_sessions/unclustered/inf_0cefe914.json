@@ -1,0 +1,54 @@
+{
+  "id": "inf_0cefe914",
+  "version": "1.0",
+  "timestamp": "2026-11-03T22:59:06.141382+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Trial-level family decisions were identified as a better source than appeals, because trial reasons are where the weighing actually happens. That avoids the limitation that appeal courts only review for error. Trial decisions from BC and Nova Scotia, including Nova Scotia's family court, offer a much larger pool, and the existing bond analysis code could run on them unchanged. Published research following children after parental separation was named as a further source of external baselines that could be cited by name. Web searches covered longitudinal datasets such as the Canadian Health Survey on Children and Youth and the Australian Longitudinal Study of Separated Families, plus studies of joint versus sole custody and adolescent outcomes.",
+  "left_keywords": [
+    "trial_level_weighing",
+    "appellate_error_review_limit",
+    "source_selection_rationale",
+    "family_court_decisions",
+    "expanded_case_pool",
+    "jurisdictional_scope_bc_ns",
+    "code_reuse_unchanged",
+    "bond_analysis_pipeline",
+    "external_baseline_research",
+    "longitudinal_separation_data",
+    "custody_arrangement_comparison",
+    "adolescent_outcomes"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "source_validity": [
+      "trial_level_weighing",
+      "appellate_error_review_limit",
+      "source_selection_rationale"
+    ],
+    "data_expansion": [
+      "family_court_decisions",
+      "expanded_case_pool",
+      "jurisdictional_scope_bc_ns"
+    ],
+    "methodological_continuity": [
+      "code_reuse_unchanged",
+      "bond_analysis_pipeline"
+    ],
+    "empirical_benchmarking": [
+      "external_baseline_research",
+      "longitudinal_separation_data"
+    ],
+    "child_outcome_evidence": [
+      "custody_arrangement_comparison",
+      "adolescent_outcomes"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

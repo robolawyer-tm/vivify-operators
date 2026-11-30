@@ -1,0 +1,55 @@
+{
+  "id": "inf_025093a9",
+  "version": "1.0",
+  "timestamp": "2026-11-28T18:02:23.215041+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A marketing output tree was set up under relay_stream/marketing_output, with numbered channel folders: a Q&A ask page (seed of a public Q&A page), the web blog, LinkedIn posts, research outreach with one subfolder per institution plus the preprint, and parliamentary reform. Each folder holds four things: a facts-only 00_README describing audience, venue, writer and status; a links.txt recording what went out online as date, label and URL; dated copies of anything sent; and a generated index.html showing everything newest first. A marketing_index script rebuilds the pages. The goal is that distributed output is visible per channel in a browser. Folders are named by role rather than vendor, so the tree stays valid if a Claude Code instance replaces Codex. One gap remains: which LinkedIn drafts were actually posted was never recorded.",
+  "left_keywords": [
+    "channel_partitioned_output",
+    "audience_venue_mapping",
+    "institutional_outreach",
+    "policy_reform_channel",
+    "facts_only_documentation",
+    "distribution_provenance",
+    "dated_artifact_archive",
+    "reverse_chronological_visibility",
+    "regenerable_index",
+    "role_based_naming",
+    "agent_substitutability",
+    "posting_record_gap"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "channel_architecture": [
+      "channel_partitioned_output",
+      "audience_venue_mapping",
+      "institutional_outreach",
+      "policy_reform_channel"
+    ],
+    "provenance_discipline": [
+      "facts_only_documentation",
+      "distribution_provenance",
+      "dated_artifact_archive"
+    ],
+    "browsable_visibility": [
+      "reverse_chronological_visibility",
+      "regenerable_index"
+    ],
+    "vendor_neutral_durability": [
+      "role_based_naming",
+      "agent_substitutability"
+    ],
+    "record_incompleteness": [
+      "posting_record_gap",
+      "distribution_provenance"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

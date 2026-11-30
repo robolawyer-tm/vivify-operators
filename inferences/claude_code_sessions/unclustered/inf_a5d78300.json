@@ -1,0 +1,50 @@
+{
+  "id": "inf_a5d78300",
+  "version": "1.0",
+  "timestamp": "2026-11-22T05:03:43.488444+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Work on an omission-layers theory continued inside a family theory workspace. It included a draft document on omission layers, a first-layer analysis script that produces per-year counts, and a screen document for omission layer one. Related terms such as \"screen\" and \"blind absorbed\" appear to label specific omission categories, which suggests the theory classifies omissions into layers and measures them over time.",
+  "left_keywords": [
+    "omission_layering",
+    "layered_classification",
+    "omission_taxonomy",
+    "temporal_quantification",
+    "per_year_measurement",
+    "first_layer_analysis",
+    "screening_category",
+    "blind_absorption_category",
+    "family_theory_context",
+    "draft_theorization",
+    "ongoing_development"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "omission_structure": [
+      "omission_layering",
+      "layered_classification",
+      "omission_taxonomy"
+    ],
+    "measurement_over_time": [
+      "temporal_quantification",
+      "per_year_measurement",
+      "first_layer_analysis"
+    ],
+    "omission_categories": [
+      "screening_category",
+      "blind_absorption_category"
+    ],
+    "theory_development": [
+      "family_theory_context",
+      "draft_theorization",
+      "ongoing_development"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

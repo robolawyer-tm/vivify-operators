@@ -1,0 +1,50 @@
+{
+  "id": "inf_c99559fd",
+  "version": "1.0",
+  "timestamp": "2026-11-20T06:31:33.673160+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "To test whether contact arrangements held up over time, the user proposed checking whether the project had already linked any cases to later records or family accounts. The proposed starting point was examples where contact was expected to continue through holidays or time spent with one parent. These carry an explicit expectation that later evidence could confirm or contradict.",
+  "left_keywords": [
+    "arrangement_durability",
+    "longitudinal_verification",
+    "record_linkage",
+    "family_account_corroboration",
+    "existing_case_linkage",
+    "continuity_expectation",
+    "holiday_contact",
+    "parental_time_allocation",
+    "explicit_testable_expectation",
+    "confirm_or_contradict",
+    "evidence_anchored_starting_point"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "temporal_durability_test": [
+      "arrangement_durability",
+      "longitudinal_verification"
+    ],
+    "evidence_linkage": [
+      "record_linkage",
+      "family_account_corroboration",
+      "existing_case_linkage"
+    ],
+    "contact_continuity_cases": [
+      "continuity_expectation",
+      "holiday_contact",
+      "parental_time_allocation"
+    ],
+    "falsifiable_expectation": [
+      "explicit_testable_expectation",
+      "confirm_or_contradict",
+      "evidence_anchored_starting_point"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

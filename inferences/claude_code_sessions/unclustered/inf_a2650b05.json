@@ -1,0 +1,48 @@
+{
+  "id": "inf_a2650b05",
+  "version": "1.0",
+  "timestamp": "2026-11-20T06:31:39.897650+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The move-split screening notes (SCREEN_MOVE_SPLIT) mention an excluded pool of follow-up decisions. The user raised the idea that some of these excluded decisions might trace the same families far enough to show what happened to their arrangements. Material previously screened out of the move-split analysis could therefore be repurposed as longitudinal evidence about the outcomes of distance-related family arrangements.",
+  "left_keywords": [
+    "screening_exclusion",
+    "excluded_followup_pool",
+    "evidence_repurposing",
+    "salvage_potential",
+    "longitudinal_tracing",
+    "family_continuity",
+    "arrangement_outcomes",
+    "distance_related_arrangements",
+    "relocation_split",
+    "user_hypothesis"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "exclusion_reservoir": [
+      "screening_exclusion",
+      "excluded_followup_pool"
+    ],
+    "data_reuse": [
+      "evidence_repurposing",
+      "salvage_potential",
+      "user_hypothesis"
+    ],
+    "longitudinal_lens": [
+      "longitudinal_tracing",
+      "family_continuity"
+    ],
+    "outcome_inquiry": [
+      "arrangement_outcomes",
+      "distance_related_arrangements",
+      "relocation_split"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

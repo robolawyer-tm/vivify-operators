@@ -1,0 +1,54 @@
+{
+  "id": "inf_40f2e5be",
+  "version": "1.0",
+  "timestamp": "2026-11-08T16:41:27.142716+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A new hypothesis called \"voice\" was proposed to explain why some wider-family ties persist in later court decisions while others disappear. The idea is that a tie stays in the record when someone on that tie had a voice in the case, and drops out when nobody did. It will be tested by close reading of specific BC Supreme Court decision chains, which costs no model calls. If the idea holds, a written voice prediction, V1, is set down and adopted before any later chains are examined, so the prediction stays a genuine test and isn't fitted after the fact. The owner confirmed that voice matches what he has seen in these families. The reading starts with the 2007 BCSC chain and continues with the 2011 BCSC chain in a fresh session.",
+  "left_keywords": [
+    "voice_hypothesis",
+    "kinship_tie_persistence",
+    "tie_attrition",
+    "participatory_standing",
+    "close_reading_method",
+    "zero_cost_testing",
+    "decision_chain_sequence",
+    "preregistered_prediction",
+    "anti_post_hoc_fitting",
+    "falsifiability_safeguard",
+    "owner_corroboration",
+    "session_continuity"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "explanatory_mechanism": [
+      "voice_hypothesis",
+      "participatory_standing"
+    ],
+    "record_survival_dynamics": [
+      "kinship_tie_persistence",
+      "tie_attrition"
+    ],
+    "methodological_approach": [
+      "close_reading_method",
+      "zero_cost_testing",
+      "decision_chain_sequence"
+    ],
+    "test_integrity": [
+      "preregistered_prediction",
+      "anti_post_hoc_fitting",
+      "falsifiability_safeguard"
+    ],
+    "validation_and_continuation": [
+      "owner_corroboration",
+      "session_continuity"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

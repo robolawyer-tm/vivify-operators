@@ -1,0 +1,53 @@
+{
+  "id": "inf_0b8fecbc",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:57:13.239850+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Access to restricted microdata as an unaffiliated, non-profit researcher became its own problem. The proposed approach rests on firm data-protection commitments. Microdata is processed only on the local machine and never sent to cloud or AI services. There is no attempt to identify anyone. Only group-level results leave the machine, within the data centre's output rules. The idea of offering \"digests\" was split into two meanings. Cryptographic digests are hashes of the frozen pre-registration, ideally timestamped through a third party such as OSF, so the data centre can verify the tests were not changed after access. This turns \"trust me\" into \"check me\". Result digests are group-level summaries of findings, offered as collaboration rather than extraction. The project also set a division of labour: the AI identifies the right contact routes and supplies facts, while all outreach is written and sent in the researcher's own words.",
+  "left_keywords": [
+    "institutional_access_barrier",
+    "unaffiliated_researcher_status",
+    "local_only_processing",
+    "deidentification_commitment",
+    "aggregate_output_control",
+    "verifiable_preregistration",
+    "trust_to_verification_shift",
+    "digest_disambiguation",
+    "reciprocal_collaboration",
+    "human_authored_outreach",
+    "ai_human_role_division"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "access_legitimacy_gap": [
+      "institutional_access_barrier",
+      "unaffiliated_researcher_status"
+    ],
+    "data_protection_boundary": [
+      "local_only_processing",
+      "deidentification_commitment",
+      "aggregate_output_control"
+    ],
+    "auditable_integrity": [
+      "verifiable_preregistration",
+      "trust_to_verification_shift",
+      "digest_disambiguation"
+    ],
+    "relational_stance": [
+      "reciprocal_collaboration",
+      "digest_disambiguation"
+    ],
+    "authorship_accountability": [
+      "human_authored_outreach",
+      "ai_human_role_division"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "inf_1ca093b8",
+  "version": "1.0",
+  "timestamp": "2026-11-13T19:48:58.894359+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A test tied to a specific statutory provision, referred to as the s69 finding, applied a minimum sample threshold before the main test could count. Twelve decisions involving a qualifying relative were required, and the available pool fell short. The main test was therefore recorded as \"not applied\" rather than forced to a weak conclusion, while the remaining procedural steps were still completed. This reflects a deliberate methodological rule: a finding is only reported as confirmed or refuted when the evidence base is large enough.",
+  "left_keywords": [
+    "statutory_test_anchor",
+    "minimum_sample_threshold",
+    "qualifying_relative_decisions",
+    "insufficient_evidence_pool",
+    "test_not_applied",
+    "refusal_to_force_conclusion",
+    "procedural_completeness",
+    "methodological_restraint",
+    "evidentiary_sufficiency_rule",
+    "confirm_refute_gating"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "statutory_framing": [
+      "statutory_test_anchor",
+      "qualifying_relative_decisions"
+    ],
+    "sample_adequacy": [
+      "minimum_sample_threshold",
+      "insufficient_evidence_pool",
+      "evidentiary_sufficiency_rule"
+    ],
+    "honest_nonresult": [
+      "test_not_applied",
+      "refusal_to_force_conclusion",
+      "confirm_refute_gating"
+    ],
+    "process_integrity": [
+      "procedural_completeness",
+      "methodological_restraint"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

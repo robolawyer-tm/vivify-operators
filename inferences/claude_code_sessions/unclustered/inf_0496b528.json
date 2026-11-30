@@ -1,0 +1,54 @@
+{
+  "id": "inf_0496b528",
+  "version": "1.0",
+  "timestamp": "2026-11-13T19:48:51.823952+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "One line of inquiry was the distance finding: the proposition that relatives' ties are more likely to be lost when the relative lives far from the child. A \"far ties yardstick\" was developed to measure how courts treat distant versus nearby relatives. The aim was to turn a qualitative intuition about geography and family bonds into something that could be checked against a pool of decisions.",
+  "left_keywords": [
+    "distance_finding",
+    "geographic_tie_loss",
+    "relative_child_proximity",
+    "far_ties_yardstick",
+    "measurement_instrument",
+    "judicial_treatment_comparison",
+    "distant_vs_nearby_relatives",
+    "qualitative_to_quantitative",
+    "intuition_operationalization",
+    "decision_pool_testing",
+    "empirical_verification",
+    "family_bond_geography"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "distance_hypothesis": [
+      "distance_finding",
+      "geographic_tie_loss",
+      "relative_child_proximity",
+      "family_bond_geography"
+    ],
+    "measurement_tool": [
+      "far_ties_yardstick",
+      "measurement_instrument"
+    ],
+    "court_treatment": [
+      "judicial_treatment_comparison",
+      "distant_vs_nearby_relatives"
+    ],
+    "operationalizing_intuition": [
+      "qualitative_to_quantitative",
+      "intuition_operationalization"
+    ],
+    "empirical_check": [
+      "decision_pool_testing",
+      "empirical_verification"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

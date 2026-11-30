@@ -1,0 +1,54 @@
+{
+  "id": "inf_f08107b7",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:56:42.747230+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Coding sibling outcomes in Canadian and US custody and relocation decisions showed that courts themselves rarely split siblings. The few court-ordered splits were mostly a teenager's own choice, child-protection placements or a boarding school. The common loss was a half-sibling left behind in another household, usually the other parent's child with a new partner. Judges name the sibling tie as a factor but describe it as \"just one factor among the many\". Very few orders plan how separated siblings will stay in touch. This matched earlier milestones: the court sees the tie, expects \"less but some\" contact, and the record ends at the order. Stated limits included unresolved appellate remands, a single coder, and an undercount of cases where siblings were kept together.",
+  "left_keywords": [
+    "judicial_sibling_preservation",
+    "rare_court_ordered_splits",
+    "teen_choice_separation",
+    "child_protection_placement",
+    "half_sibling_loss",
+    "cross_household_sibling_gap",
+    "sibling_tie_as_one_factor",
+    "contact_planning_absence",
+    "diminished_contact_expectation",
+    "record_ends_at_order",
+    "single_coder_limitation",
+    "kept_together_undercount"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "split_patterns": [
+      "judicial_sibling_preservation",
+      "rare_court_ordered_splits",
+      "teen_choice_separation",
+      "child_protection_placement"
+    ],
+    "half_sibling_vulnerability": [
+      "half_sibling_loss",
+      "cross_household_sibling_gap"
+    ],
+    "judicial_weighting": [
+      "sibling_tie_as_one_factor",
+      "diminished_contact_expectation"
+    ],
+    "post_order_void": [
+      "contact_planning_absence",
+      "record_ends_at_order"
+    ],
+    "methodological_limits": [
+      "single_coder_limitation",
+      "kept_together_undercount"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

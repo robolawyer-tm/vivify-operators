@@ -1,0 +1,48 @@
+{
+  "id": "inf_807dac99",
+  "version": "1.0",
+  "timestamp": "2026-11-03T22:59:46.189867+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A new architectural idea was raised: a \"socket,\" used loosely, that gives a simple destination into the system for queueing incoming metadata pieces. It would provide one intake point where metadata can be dropped and queued for processing, rather than routing each source through its own bespoke ingestion path.",
+  "left_keywords": [
+    "architectural_proposal",
+    "loose_socket_metaphor",
+    "single_intake_point",
+    "simple_destination",
+    "metadata_queueing",
+    "deferred_processing",
+    "ingestion_consolidation",
+    "bespoke_path_avoidance",
+    "source_agnostic_entry",
+    "design_simplification"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "design_ideation": [
+      "architectural_proposal",
+      "loose_socket_metaphor",
+      "design_simplification"
+    ],
+    "unified_entry": [
+      "single_intake_point",
+      "simple_destination",
+      "source_agnostic_entry"
+    ],
+    "queued_flow": [
+      "metadata_queueing",
+      "deferred_processing"
+    ],
+    "ingestion_rationalization": [
+      "ingestion_consolidation",
+      "bespoke_path_avoidance"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

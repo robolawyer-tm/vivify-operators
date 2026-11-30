@@ -1,0 +1,50 @@
+{
+  "id": "inf_de713ee3",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:57:22.322139+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "To keep testing while restricted-access requests are pending, the project turned to open longitudinal datasets that independent researchers can use. These include NLSY79 Child and Young Adult, PSID, and the broader Generations and Gender Programme. NLSY Child and Young Adult has no direct study link and is selected inside the NLS Investigator tool after registering. It offers father distance, contact and visit items, sibling identifiers, behaviour problem scores, and young-adult depression scores. One precaution was raised: the main NLSY repository was flagged as under review for possible modification. Any item from the main NLSY79, such as the mother's own depression, should therefore be captured in the current download in case it changes or disappears.",
+  "left_keywords": [
+    "restricted_access_workaround",
+    "open_longitudinal_data",
+    "independent_researcher_access",
+    "registration_gated_selection",
+    "father_distance_contact",
+    "sibling_linkage",
+    "child_behaviour_outcomes",
+    "young_adult_depression",
+    "maternal_depression_measure",
+    "repository_instability",
+    "data_preservation_snapshot"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "data_access_strategy": [
+      "restricted_access_workaround",
+      "open_longitudinal_data",
+      "independent_researcher_access",
+      "registration_gated_selection"
+    ],
+    "family_structure_measures": [
+      "father_distance_contact",
+      "sibling_linkage",
+      "maternal_depression_measure"
+    ],
+    "child_wellbeing_outcomes": [
+      "child_behaviour_outcomes",
+      "young_adult_depression"
+    ],
+    "archival_risk_management": [
+      "repository_instability",
+      "data_preservation_snapshot"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

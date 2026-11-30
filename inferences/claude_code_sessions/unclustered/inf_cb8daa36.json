@@ -1,0 +1,53 @@
+{
+  "id": "inf_cb8daa36",
+  "version": "1.0",
+  "timestamp": "2026-11-20T06:31:26.700098+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A research line in the family theory project concerns arrangements that kept contact workable for a child, the parents, and a relative after a household move. The user argued that a follow-up case where such an arrangement fell through would be just as informative as one where it succeeded. Failure cases help show which conditions actually sustain contact, so the evidence should not be limited to positive outcomes.",
+  "left_keywords": [
+    "contact_arrangement",
+    "post_move_continuity",
+    "multi_party_contact",
+    "workable_arrangement",
+    "failure_case_value",
+    "negative_outcome_evidence",
+    "equal_informativeness",
+    "sustaining_conditions",
+    "condition_identification",
+    "success_bias_avoidance",
+    "family_theory_research"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "contact_maintenance": [
+      "contact_arrangement",
+      "workable_arrangement",
+      "multi_party_contact"
+    ],
+    "household_transition": [
+      "post_move_continuity",
+      "family_theory_research"
+    ],
+    "evidential_symmetry": [
+      "failure_case_value",
+      "negative_outcome_evidence",
+      "equal_informativeness"
+    ],
+    "causal_conditions": [
+      "sustaining_conditions",
+      "condition_identification"
+    ],
+    "sampling_integrity": [
+      "success_bias_avoidance",
+      "negative_outcome_evidence"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "inf_c8a46130",
+  "version": "1.0",
+  "timestamp": "2026-11-02T00:51:43.562117+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The investigation is organized around a round-trip approach, with a written theory document, a separate set of predictions, and distinct steps for generating fresh effects and scoring them. Keeping the predictions and scoring separate from the theory suggests the idea is meant to be tested against case material rather than simply asserted, so that omissions from family-court opinions can be measured.",
+  "left_keywords": [
+    "round_trip_methodology",
+    "theory_prediction_separation",
+    "falsifiable_design",
+    "empirical_testing_intent",
+    "fresh_effect_generation",
+    "independent_scoring",
+    "case_material_validation",
+    "judicial_omission_measurement",
+    "family_court_opinions"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "investigative_architecture": [
+      "round_trip_methodology",
+      "theory_prediction_separation"
+    ],
+    "testing_over_assertion": [
+      "falsifiable_design",
+      "empirical_testing_intent",
+      "case_material_validation"
+    ],
+    "effect_pipeline": [
+      "fresh_effect_generation",
+      "independent_scoring"
+    ],
+    "omission_focus": [
+      "judicial_omission_measurement",
+      "family_court_opinions"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

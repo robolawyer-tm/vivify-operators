@@ -1,0 +1,48 @@
+{
+  "id": "inf_9f9d3cb4",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:06:21.848677+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The family-court research tests whether custody judgments actually weigh the effect of their decisions on a child's family relationships. A framing was saved as a project memory distinguishing the baseline from deviation, linked to the family-court notes. The goal for the tooling is to reach a point where it can be trusted to show reliably what courts weigh, so the runs are treated as a test of the instruments as well as a source of findings, with a report on the results and a write-up of what broke.",
+  "left_keywords": [
+    "custody_judgment_scrutiny",
+    "child_relational_impact",
+    "stated_versus_actual_weighing",
+    "baseline_deviation_framing",
+    "persistent_project_memory",
+    "instrument_trustworthiness",
+    "dual_purpose_runs",
+    "reliable_judicial_visibility",
+    "failure_documentation",
+    "findings_reporting"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "judicial_inquiry": [
+      "custody_judgment_scrutiny",
+      "child_relational_impact",
+      "stated_versus_actual_weighing"
+    ],
+    "analytic_framing": [
+      "baseline_deviation_framing",
+      "persistent_project_memory"
+    ],
+    "tooling_validation": [
+      "instrument_trustworthiness",
+      "dual_purpose_runs",
+      "reliable_judicial_visibility"
+    ],
+    "accountable_output": [
+      "failure_documentation",
+      "findings_reporting"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

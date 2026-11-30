@@ -1,0 +1,56 @@
+{
+  "id": "inf_534ee6b3",
+  "version": "1.0",
+  "timestamp": "2026-11-18T18:38:18.026784+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Milestone 1 of the family-court theory work closed with a one-page findings note built on a gap ledger. Its opening claim is that courts protect a child's wider-family ties mainly by deciding where the child lives, while a relative's own route to contact is narrow and what gates it is unproven. The note classifies the findings this way:\n- F1 (absorbed) and F5 (custody grants despite a present parent who cannot parent) hold.\n- F2 (a relative's own channel opens only where no living parent can carry the tie) is weakened.\n- F3 (contact is rarer where a carrying parent is present) fails.\n- F4 (the linking parent's stance as the gate) stays open.\n\nThe note also names gaps: unreachable sources, settled cases that leave no decision, thin groups, a single coder, and no measure of harm to the child. Its suggested reform lever is the reasoning in residence decisions rather than separate relative channels.",
+  "left_keywords": [
+    "residence_as_protection",
+    "absorbed_protection",
+    "narrow_relative_channel",
+    "parental_incapacity_custody",
+    "parent_absence_gate_weakened",
+    "contact_rarity_unsupported",
+    "linking_parent_gate_open",
+    "unproven_gatekeeping",
+    "source_inaccessibility",
+    "settlement_invisibility",
+    "single_coder_limit",
+    "child_harm_unmeasured",
+    "residence_reasoning_lever"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "core_protection_model": [
+      "residence_as_protection",
+      "absorbed_protection",
+      "parental_incapacity_custody"
+    ],
+    "relative_access_constraints": [
+      "narrow_relative_channel",
+      "unproven_gatekeeping",
+      "linking_parent_gate_open"
+    ],
+    "hypothesis_outcomes": [
+      "parent_absence_gate_weakened",
+      "contact_rarity_unsupported"
+    ],
+    "evidence_gaps": [
+      "source_inaccessibility",
+      "settlement_invisibility",
+      "single_coder_limit",
+      "child_harm_unmeasured"
+    ],
+    "reform_direction": [
+      "residence_reasoning_lever"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "inf_3827d5a1",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:07:29.932550+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The data-handling commitments for court text were set to make the research defensible to a data provider. Text is stored privately on one machine, never republished or shared in bulk, and published outputs are limited to counts and citations. Anonymisation as published is kept and never undone, and search engines and outside AI tools never receive the text, with model calls used only for the reading itself. This separates private analysis of sensitive family-law judgments from what is released publicly.",
+  "left_keywords": [
+    "research_defensibility",
+    "data_provider_trust",
+    "single_machine_custody",
+    "no_bulk_redistribution",
+    "aggregate_only_outputs",
+    "citation_limited_release",
+    "anonymisation_preservation",
+    "reidentification_refusal",
+    "external_tool_exclusion",
+    "bounded_model_use",
+    "private_public_separation",
+    "family_law_sensitivity"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "accountable_research_posture": [
+      "research_defensibility",
+      "data_provider_trust"
+    ],
+    "contained_text_custody": [
+      "single_machine_custody",
+      "no_bulk_redistribution",
+      "external_tool_exclusion",
+      "bounded_model_use"
+    ],
+    "restricted_public_release": [
+      "aggregate_only_outputs",
+      "citation_limited_release",
+      "private_public_separation"
+    ],
+    "protected_identity_boundary": [
+      "anonymisation_preservation",
+      "reidentification_refusal",
+      "family_law_sensitivity"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

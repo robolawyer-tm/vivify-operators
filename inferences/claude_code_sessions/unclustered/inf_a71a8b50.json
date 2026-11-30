@@ -1,0 +1,54 @@
+{
+  "id": "inf_a71a8b50",
+  "version": "1.0",
+  "timestamp": "2026-11-03T22:59:22.527352+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Follow-up itself may be the beneficial outcome, because courts make orders about children but don't systematically look back at what happened. Stitching later same-family decisions into a follow-up record would be a working example of an information-organization idea that had been parked. At the next hearing, the court would be shown what happened to each tie since its last order. This describes the system rather than prescribing for it. That fits the user's terminology principle, recorded as \"there is no should, because if they could they would have.\" The principle means that even where the system has the ability, it may lack the will, or pushback may prevent common-sense evolution, so the work avoids telling institutions what they should do.",
+  "left_keywords": [
+    "followup_as_outcome",
+    "judicial_retrospective_gap",
+    "outcome_blindness",
+    "same_family_linkage",
+    "longitudinal_record",
+    "parked_idea_revival",
+    "information_organization",
+    "tie_trajectory_feedback",
+    "descriptive_stance",
+    "no_should_principle",
+    "capacity_will_gap",
+    "institutional_pushback"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "systemic_feedback_absence": [
+      "judicial_retrospective_gap",
+      "outcome_blindness",
+      "followup_as_outcome"
+    ],
+    "record_continuity": [
+      "same_family_linkage",
+      "longitudinal_record",
+      "tie_trajectory_feedback"
+    ],
+    "latent_design_ideas": [
+      "parked_idea_revival",
+      "information_organization"
+    ],
+    "non_prescriptive_ethic": [
+      "descriptive_stance",
+      "no_should_principle"
+    ],
+    "institutional_inertia": [
+      "capacity_will_gap",
+      "institutional_pushback"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

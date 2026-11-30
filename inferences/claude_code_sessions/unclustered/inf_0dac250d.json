@@ -1,0 +1,52 @@
+{
+  "id": "inf_0dac250d",
+  "version": "1.0",
+  "timestamp": "2026-11-27T21:18:23.255350+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A data governance commitment was confirmed with GESIS to meet its definition of scientific use. Microdata stays on the researcher's local laptop and is never transferred to cloud-based or AI services. Only cell-level aggregate numbers leave the machine to build the functional references. Results will be published as a methods report containing aggregate findings once the work is complete. This privacy boundary separates individual-level survey data from the aggregate outputs used in the wider workflow.",
+  "left_keywords": [
+    "data_governance_commitment",
+    "scientific_use_compliance",
+    "local_data_containment",
+    "cloud_ai_exclusion",
+    "aggregate_only_egress",
+    "cell_level_aggregation",
+    "functional_reference_construction",
+    "methods_report_publication",
+    "privacy_boundary",
+    "microdata_protection",
+    "individual_aggregate_separation"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "governance_agreement": [
+      "data_governance_commitment",
+      "scientific_use_compliance"
+    ],
+    "data_locality": [
+      "local_data_containment",
+      "cloud_ai_exclusion",
+      "microdata_protection"
+    ],
+    "aggregate_output_flow": [
+      "aggregate_only_egress",
+      "cell_level_aggregation",
+      "functional_reference_construction"
+    ],
+    "privacy_architecture": [
+      "privacy_boundary",
+      "individual_aggregate_separation"
+    ],
+    "dissemination_plan": [
+      "methods_report_publication"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

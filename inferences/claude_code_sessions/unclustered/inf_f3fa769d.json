@@ -1,0 +1,54 @@
+{
+  "id": "inf_f3fa769d",
+  "version": "1.0",
+  "timestamp": "2026-11-03T22:58:58.391017+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Appeal opinions read one at a time are only one slice of the available field data, and court follow-ups emerged as a richer source. Families return to court on motions to change, enforcement, and relocation, and later decisions often report what happened after an earlier order: whether contact occurred, whether a child refused visits, how the children are doing. Using citation links in the case dataset, later decisions about the same family can be matched by citation plus the parties' initials. That produces chains of order, later account, and next order. This mirrors the \"exoneration shape\": an earlier account checked against a later one that comes from the system itself. The test is whether ties left unweighed at the first decision resurface as problems later. The known caveat is selection bias, since settled families don't return, so the chains show where the system revisits its own orders rather than how all families fare. Discovery of the chains costs no model calls. Most citing decisions turned out to come from BC and Nova Scotia trial courts rather than appeal courts. The longest chain found, Doncaster v. Field, was chosen for a schema-free deep reading.",
+  "left_keywords": [
+    "longitudinal_followup_data",
+    "case_chain_linkage",
+    "citation_initial_matching",
+    "order_outcome_sequence",
+    "exoneration_shape",
+    "system_self_verification",
+    "unweighed_ties_resurfacing",
+    "selection_bias",
+    "returning_family_subset",
+    "zero_cost_discovery",
+    "trial_court_concentration",
+    "schema_free_deep_reading"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "data_source_expansion": [
+      "longitudinal_followup_data",
+      "order_outcome_sequence"
+    ],
+    "chain_construction_method": [
+      "case_chain_linkage",
+      "citation_initial_matching",
+      "zero_cost_discovery"
+    ],
+    "retrospective_validation": [
+      "exoneration_shape",
+      "system_self_verification",
+      "unweighed_ties_resurfacing"
+    ],
+    "sampling_limits": [
+      "selection_bias",
+      "returning_family_subset",
+      "trial_court_concentration"
+    ],
+    "case_study_focus": [
+      "schema_free_deep_reading"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

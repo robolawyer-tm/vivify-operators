@@ -1,0 +1,54 @@
+{
+  "id": "inf_0cec4c1b",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:07:20.172963+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A research-access request to CanLII was drafted covering about 1,600 candidate family-law appeals across 13 courts from 2016 onward, of which an estimated few hundred are custody appeals. It describes non-commercial research toward law-reform evidence, using automated reading of each judgment's reasons into structured counts of what changed for a child's relationships and whether the court weighed it. It offers slow fetching on CanLII's schedule and asks about data-sharing terms, rate limits, attribution, and coverage of future decisions.",
+  "left_keywords": [
+    "research_access_negotiation",
+    "custodial_appeal_corpus",
+    "candidate_scope_estimation",
+    "law_reform_evidence",
+    "noncommercial_purpose",
+    "judicial_reasoning_extraction",
+    "structured_outcome_counts",
+    "child_relationship_impact",
+    "judicial_consideration_gap",
+    "respectful_data_stewardship",
+    "data_governance_terms",
+    "ongoing_coverage_continuity"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "access_negotiation": [
+      "research_access_negotiation",
+      "data_governance_terms",
+      "respectful_data_stewardship",
+      "ongoing_coverage_continuity"
+    ],
+    "corpus_scope": [
+      "custodial_appeal_corpus",
+      "candidate_scope_estimation"
+    ],
+    "reform_purpose": [
+      "law_reform_evidence",
+      "noncommercial_purpose"
+    ],
+    "reasons_as_data": [
+      "judicial_reasoning_extraction",
+      "structured_outcome_counts"
+    ],
+    "child_centered_accountability": [
+      "child_relationship_impact",
+      "judicial_consideration_gap"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

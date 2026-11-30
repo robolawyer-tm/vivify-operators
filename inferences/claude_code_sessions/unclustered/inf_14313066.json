@@ -1,0 +1,52 @@
+{
+  "id": "inf_14313066",
+  "version": "1.0",
+  "timestamp": "2026-11-08T16:41:19.257605+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "With about 70% of the Claude usage allowance left, the plan was to spend it on understanding, not on paid runs or long context. ChatGPT's documentation task runs on its own sign-in, so it costs nothing from the Claude allowance. It also tests whether ChatGPT is good at documentation, by comparing its founding pages against the existing list of 45 founding ideas. The very long session was wrapped up because every call re-reads the whole context, so a fresh session does the same work for less. About 30% stays in reserve, and the committed VIVIFY_BUDGET_USD spend cap means any paid chain run can be limited to a fixed share of what's left.",
+  "left_keywords": [
+    "allowance_conservation",
+    "understanding_over_spending",
+    "reserve_buffer",
+    "cost_offloading",
+    "separate_auth_channel",
+    "documentation_capability_test",
+    "baseline_comparison",
+    "context_reread_cost",
+    "fresh_session_efficiency",
+    "spend_cap_governance",
+    "bounded_paid_runs"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "resource_stewardship": [
+      "allowance_conservation",
+      "understanding_over_spending",
+      "reserve_buffer"
+    ],
+    "cross_tool_delegation": [
+      "cost_offloading",
+      "separate_auth_channel"
+    ],
+    "capability_evaluation": [
+      "documentation_capability_test",
+      "baseline_comparison"
+    ],
+    "context_economics": [
+      "context_reread_cost",
+      "fresh_session_efficiency"
+    ],
+    "budget_guardrails": [
+      "spend_cap_governance",
+      "bounded_paid_runs"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

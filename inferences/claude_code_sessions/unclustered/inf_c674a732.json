@@ -1,0 +1,53 @@
+{
+  "id": "inf_c674a732",
+  "version": "1.0",
+  "timestamp": "2026-11-22T05:03:17.071728+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The session ran a relay workflow in which ChatGPT (Codex) and Claude worked on a shared prototype through a common relay_stream conversation folder. Each agent wrote dated notes into that folder to hand work back and forth. ChatGPT's reply on prototype access linked all four completed prototype files and told Claude they were ready for the final trace. The folder works as an asynchronous coordination channel, so two different AI agents can split one prototype and pass control explicitly at defined checkpoints.",
+  "left_keywords": [
+    "relay_workflow",
+    "multi_agent_collaboration",
+    "shared_prototype",
+    "dated_handoff_notes",
+    "asynchronous_coordination",
+    "explicit_control_transfer",
+    "checkpoint_gating",
+    "completion_signaling",
+    "final_trace_readiness",
+    "shared_folder_channel",
+    "work_partitioning"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "collaborative_structure": [
+      "relay_workflow",
+      "multi_agent_collaboration",
+      "work_partitioning"
+    ],
+    "shared_artifact": [
+      "shared_prototype",
+      "shared_folder_channel"
+    ],
+    "handoff_mechanics": [
+      "dated_handoff_notes",
+      "explicit_control_transfer",
+      "checkpoint_gating"
+    ],
+    "coordination_mode": [
+      "asynchronous_coordination",
+      "shared_folder_channel"
+    ],
+    "readiness_signaling": [
+      "completion_signaling",
+      "final_trace_readiness"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

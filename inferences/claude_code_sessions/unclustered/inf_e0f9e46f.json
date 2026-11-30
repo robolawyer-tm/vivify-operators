@@ -1,0 +1,52 @@
+{
+  "id": "inf_e0f9e46f",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:57:03.123195+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Milestone 4 tested whether separating a child from a loved parent causes pain, using FFCWS and Add Health under pre-registered, cryptographically frozen tests with parameter grids and file hashes. Tests 4d and 4f held, while 4, 4b, 4c, 4e and 4g failed on their own terms. The restated finding is that far moves thin the left-behind parent's tie, and that while contact is lost, parents report much more suicidal thinking. Children's pain begins before the split. The timing reading, that pain clusters around the break with no later rise, is labelled a reading rather than a claim. It sits next to an explicit blind spot: those most cut off answer surveys least, so lasting pain may simply be invisible to these data. The reform implication is that risk peaks at the break. That favours early checks that ordered parenting time actually happens, and support while the family is coming apart.",
+  "left_keywords": [
+    "preregistered_frozen_tests",
+    "self_judged_test_failures",
+    "partial_hypothesis_support",
+    "distance_tie_erosion",
+    "contact_loss_suicidal_ideation",
+    "presplit_child_distress",
+    "break_clustered_pain",
+    "reading_versus_claim",
+    "survey_nonresponse_blindspot",
+    "invisible_lasting_pain",
+    "break_point_risk_peak",
+    "early_parenting_time_enforcement"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "methodological_rigor": [
+      "preregistered_frozen_tests",
+      "self_judged_test_failures",
+      "partial_hypothesis_support"
+    ],
+    "separation_harm": [
+      "distance_tie_erosion",
+      "contact_loss_suicidal_ideation",
+      "presplit_child_distress"
+    ],
+    "epistemic_humility": [
+      "break_clustered_pain",
+      "reading_versus_claim",
+      "survey_nonresponse_blindspot",
+      "invisible_lasting_pain"
+    ],
+    "reform_direction": [
+      "break_point_risk_peak",
+      "early_parenting_time_enforcement"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

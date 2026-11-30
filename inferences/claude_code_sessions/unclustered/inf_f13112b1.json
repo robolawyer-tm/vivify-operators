@@ -1,0 +1,50 @@
+{
+  "id": "inf_f13112b1",
+  "version": "1.0",
+  "timestamp": "2026-11-18T18:38:25.271449+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The user wants to \"guess\" omissions so that the dataset becomes a valid construct, an idea drawn from earlier \"intellectual injection\" thinking. The proposed next step is Milestone 2, \"omission model v0\", which moves from listing omissions to estimating them. Each guessed omission must be written down before looking, must name a mechanism (a law gate, settlement, non-publication, a search miss, or coding error), and must give a number. The main risk is that guessed omissions become structure the researchers injected themselves. The guard is that every mechanism must rest on a trace in the data or on a check named in advance, never on a tidy story that fills the gaps.",
+  "left_keywords": [
+    "omission_estimation",
+    "construct_validity",
+    "listing_to_estimating_shift",
+    "preregistered_guessing",
+    "mechanism_attribution",
+    "quantified_commitment",
+    "researcher_injected_structure",
+    "narrative_gap_filling",
+    "trace_grounded_inference",
+    "advance_named_checks",
+    "intellectual_injection_lineage"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "omission_modeling_goal": [
+      "omission_estimation",
+      "construct_validity",
+      "listing_to_estimating_shift"
+    ],
+    "guessing_discipline": [
+      "preregistered_guessing",
+      "mechanism_attribution",
+      "quantified_commitment"
+    ],
+    "self_contamination_risk": [
+      "researcher_injected_structure",
+      "narrative_gap_filling",
+      "intellectual_injection_lineage"
+    ],
+    "evidential_guardrails": [
+      "trace_grounded_inference",
+      "advance_named_checks"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

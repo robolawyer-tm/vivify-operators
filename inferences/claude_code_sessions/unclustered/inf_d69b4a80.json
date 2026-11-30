@@ -1,0 +1,52 @@
+{
+  "id": "inf_d69b4a80",
+  "version": "1.0",
+  "timestamp": "2026-11-18T18:38:03.691378+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A Pennsylvania screen tested whether a linking parent's opposition blocks a grandparent's contact claim, and it ended with the verdict \"not applied\" because there were too few qualifying claims. Pennsylvania's standing statute (\u00a75325) mostly lets grandparents apply only after a parent has died or the parents have separated. Claims against a present, objecting parent are therefore stopped before a hearing and rarely reach an appeal. In effect the \"carrier\" filter under study is built into Pennsylvania's statute, so its courts cannot show whether judges apply it themselves, and Nova Scotia remains the place the question can actually be tested. Where no linking parent survived, contact grant rates in Pennsylvania and Nova Scotia looked alike. The one custody claim decided on its merits was granted over the linking mother's objection.",
+  "left_keywords": [
+    "parental_opposition_gate",
+    "grandparent_contact_claim",
+    "statutory_standing_barrier",
+    "parental_death_or_separation_trigger",
+    "pre_hearing_exclusion",
+    "appellate_invisibility",
+    "insufficient_qualifying_claims",
+    "filter_embedded_in_statute",
+    "judicial_discretion_untestable",
+    "comparative_jurisdiction_testbed",
+    "cross_jurisdiction_grant_parity",
+    "merits_grant_over_objection"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "core_legal_question": [
+      "parental_opposition_gate",
+      "grandparent_contact_claim"
+    ],
+    "statutory_structure": [
+      "statutory_standing_barrier",
+      "parental_death_or_separation_trigger",
+      "filter_embedded_in_statute"
+    ],
+    "evidentiary_limits": [
+      "pre_hearing_exclusion",
+      "appellate_invisibility",
+      "insufficient_qualifying_claims",
+      "judicial_discretion_untestable"
+    ],
+    "comparative_findings": [
+      "comparative_jurisdiction_testbed",
+      "cross_jurisdiction_grant_parity",
+      "merits_grant_over_objection"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

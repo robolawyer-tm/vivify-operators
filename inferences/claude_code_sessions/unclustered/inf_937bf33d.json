@@ -1,0 +1,55 @@
+{
+  "id": "inf_937bf33d",
+  "version": "1.0",
+  "timestamp": "2026-11-13T19:49:18.673665+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "To support reading the US opinions efficiently, a full-text viewer was built for the screening step. It shows only the sentences that mention a relative, alongside related keywords, instead of entire judgments. This focused view lets the reviewer judge each opinion's treatment of the relative's tie quickly and consistently, and it makes the screening step more repeatable across a large set of long legal texts.",
+  "left_keywords": [
+    "reading_efficiency",
+    "targeted_text_viewer",
+    "relative_mention_filtering",
+    "keyword_context_display",
+    "information_reduction",
+    "familial_tie_assessment",
+    "judgment_consistency",
+    "screening_repeatability",
+    "review_speed",
+    "large_corpus_scale",
+    "long_document_burden",
+    "methodological_tooling"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "focused_extraction_tool": [
+      "targeted_text_viewer",
+      "relative_mention_filtering",
+      "keyword_context_display",
+      "methodological_tooling"
+    ],
+    "cognitive_load_reduction": [
+      "reading_efficiency",
+      "information_reduction",
+      "review_speed"
+    ],
+    "evaluative_target": [
+      "familial_tie_assessment",
+      "judgment_consistency"
+    ],
+    "procedural_reliability": [
+      "screening_repeatability",
+      "judgment_consistency"
+    ],
+    "corpus_challenge": [
+      "large_corpus_scale",
+      "long_document_burden"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

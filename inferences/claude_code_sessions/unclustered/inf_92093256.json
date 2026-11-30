@@ -1,0 +1,50 @@
+{
+  "id": "inf_92093256",
+  "version": "1.0",
+  "timestamp": "2026-11-22T05:03:55.114217+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The user set a source-of-truth rule for shared documents: the relay copy is the master version, and drafts live in relay_stream. Marketing output, such as a judge fact sheet, was drafted under the relay stream's marketing drafts area. This rule avoids having diverging copies across repositories and agents, because every collaborator edits the same authoritative location.",
+  "left_keywords": [
+    "source_of_truth_rule",
+    "master_copy_authority",
+    "canonical_location",
+    "draft_staging_area",
+    "marketing_draft_placement",
+    "relay_stream_workspace",
+    "divergence_prevention",
+    "version_fragmentation_risk",
+    "shared_editing_locus",
+    "multi_agent_collaboration",
+    "cross_repository_consistency"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "authority_designation": [
+      "source_of_truth_rule",
+      "master_copy_authority",
+      "canonical_location"
+    ],
+    "draft_organization": [
+      "draft_staging_area",
+      "marketing_draft_placement",
+      "relay_stream_workspace"
+    ],
+    "consistency_safeguard": [
+      "divergence_prevention",
+      "version_fragmentation_risk",
+      "cross_repository_consistency"
+    ],
+    "collaborative_coordination": [
+      "shared_editing_locus",
+      "multi_agent_collaboration"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

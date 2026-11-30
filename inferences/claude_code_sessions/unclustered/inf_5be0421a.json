@@ -1,0 +1,51 @@
+{
+  "id": "inf_5be0421a",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:49:33.165087+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The add_photos wrapper was committed to the sys_adm repository and pushed to the main branch of a private GitHub repo. Nothing else in sys_adm was waiting to be committed, so the commit contains only the wrapper. Keeping the change to a single purpose makes the history clear about what was added: a helper for adding photos to a personal website.",
+  "left_keywords": [
+    "single_purpose_commit",
+    "change_isolation",
+    "clean_history",
+    "history_legibility",
+    "wrapper_tooling",
+    "helper_abstraction",
+    "private_repository",
+    "mainline_integration",
+    "personal_website_content",
+    "photo_management"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "commit_discipline": [
+      "single_purpose_commit",
+      "change_isolation",
+      "clean_history"
+    ],
+    "intent_clarity": [
+      "history_legibility",
+      "clean_history"
+    ],
+    "tooling_artifact": [
+      "wrapper_tooling",
+      "helper_abstraction"
+    ],
+    "repository_context": [
+      "private_repository",
+      "mainline_integration"
+    ],
+    "personal_publishing": [
+      "personal_website_content",
+      "photo_management"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

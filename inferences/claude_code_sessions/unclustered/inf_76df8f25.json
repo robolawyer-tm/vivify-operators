@@ -1,0 +1,50 @@
+{
+  "id": "inf_76df8f25",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:25:27.776575+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "An idea from a conversation in Cowork, the quantum cognition work of Busemeyer and Bruza, was parked as a candidate for the logos side of the project. It was stored in memory as an open candidate rather than adopted, so it can be evaluated later as a possible theoretical basis for the logos and semantic framework.",
+  "left_keywords": [
+    "quantum_cognition",
+    "busemeyer_bruza_framework",
+    "theoretical_grounding",
+    "logos_side",
+    "semantic_framework",
+    "deferred_evaluation",
+    "open_candidacy",
+    "non_adoption",
+    "memory_persistence",
+    "conversational_origin",
+    "idea_parking"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "theoretical_source": [
+      "quantum_cognition",
+      "busemeyer_bruza_framework",
+      "theoretical_grounding"
+    ],
+    "target_domain": [
+      "logos_side",
+      "semantic_framework"
+    ],
+    "provisional_status": [
+      "deferred_evaluation",
+      "open_candidacy",
+      "non_adoption"
+    ],
+    "idea_capture": [
+      "memory_persistence",
+      "conversational_origin",
+      "idea_parking"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

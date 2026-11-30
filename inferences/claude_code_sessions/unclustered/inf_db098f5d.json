@@ -1,0 +1,48 @@
+{
+  "id": "inf_db098f5d",
+  "version": "1.0",
+  "timestamp": "2026-11-20T06:31:52.240310+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The user suspected that running two Claude Code instances at the same time had mangled the session conversations, since it was unclear how concurrent instances share session state and transcripts. The decision was to inspect the running Claude processes and their working directories, then restart with a single instance. This avoids interleaved or corrupted conversation logs, a concern that matters directly because these session transcripts feed the inference extraction pipeline.",
+  "left_keywords": [
+    "concurrent_instance_conflict",
+    "shared_session_state_ambiguity",
+    "transcript_corruption_risk",
+    "interleaved_log_hazard",
+    "suspected_causal_link",
+    "process_inspection",
+    "working_directory_audit",
+    "single_instance_restart",
+    "pipeline_input_integrity",
+    "downstream_extraction_dependency"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "concurrency_uncertainty": [
+      "concurrent_instance_conflict",
+      "shared_session_state_ambiguity",
+      "suspected_causal_link"
+    ],
+    "data_integrity_threat": [
+      "transcript_corruption_risk",
+      "interleaved_log_hazard"
+    ],
+    "diagnostic_remediation": [
+      "process_inspection",
+      "working_directory_audit",
+      "single_instance_restart"
+    ],
+    "pipeline_stakes": [
+      "pipeline_input_integrity",
+      "downstream_extraction_dependency"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "inf_2b491b26",
+  "version": "1.0",
+  "timestamp": "2026-11-27T21:17:57.864344+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The pairfam longitudinal family panel, distributed by GESIS, is valuable to this methodology because it records circumstances together with outcomes. Court disputes and residence-right disputes appear alongside yearly parent-child contact and mood measures. That combination lets researchers test how valid fill-in assumptions are, for example by checking parent mood in the year that contact drops. The central research question is what happens to family members in separations involving court orders, particularly regarding physical distance or social distancing between parents and children.",
+  "left_keywords": [
+    "longitudinal_panel_data",
+    "circumstance_outcome_linkage",
+    "court_dispute_records",
+    "residence_right_conflict",
+    "parent_child_contact_tracking",
+    "parental_mood_measurement",
+    "imputation_assumption_validity",
+    "contact_drop_mood_check",
+    "court_ordered_separation",
+    "parent_child_distance",
+    "family_member_impact"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "data_infrastructure": [
+      "longitudinal_panel_data",
+      "circumstance_outcome_linkage"
+    ],
+    "legal_conflict_context": [
+      "court_dispute_records",
+      "residence_right_conflict",
+      "court_ordered_separation"
+    ],
+    "relational_wellbeing_measures": [
+      "parent_child_contact_tracking",
+      "parental_mood_measurement"
+    ],
+    "methodological_validation": [
+      "imputation_assumption_validity",
+      "contact_drop_mood_check"
+    ],
+    "core_research_concern": [
+      "parent_child_distance",
+      "family_member_impact"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

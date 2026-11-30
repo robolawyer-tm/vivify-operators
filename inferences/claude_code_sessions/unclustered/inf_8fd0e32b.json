@@ -1,0 +1,48 @@
+{
+  "id": "inf_8fd0e32b",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:49:46.413212+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A backup risk was identified: the johnbessa_info site folder, which holds the real photo script and the site's data, is not under git version control. Its only protection is the copies made by the backit backup tool. The assistant offered to put the folder under version control so the site's content and scripts would have proper history and recovery, pending the user's decision.",
+  "left_keywords": [
+    "backup_risk",
+    "unversioned_site_data",
+    "single_point_protection",
+    "backup_tool_reliance",
+    "critical_asset_exposure",
+    "version_control_proposal",
+    "history_recovery",
+    "content_script_preservation",
+    "pending_user_decision",
+    "assistant_initiative"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "risk_identification": [
+      "backup_risk",
+      "critical_asset_exposure",
+      "unversioned_site_data"
+    ],
+    "fragile_protection": [
+      "single_point_protection",
+      "backup_tool_reliance"
+    ],
+    "remediation_offer": [
+      "version_control_proposal",
+      "history_recovery",
+      "content_script_preservation"
+    ],
+    "decision_dynamics": [
+      "pending_user_decision",
+      "assistant_initiative"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

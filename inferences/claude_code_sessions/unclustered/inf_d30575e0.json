@@ -1,0 +1,48 @@
+{
+  "id": "inf_d30575e0",
+  "version": "1.0",
+  "timestamp": "2026-11-01T00:07:00.507820+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The research expanded to Canadian family-law appeals through a survey of New Brunswick Court of Appeal decisions since 2016, with the decision made to pool the provincial courts of appeal and fetch 19 PDF judgments from the court's own site. Pooling addresses the limited volume available from a single small court, and the New Brunswick material gives a working setup that can serve as a comparison for wider Canadian coverage.",
+  "left_keywords": [
+    "jurisdictional_expansion",
+    "appellate_family_law_focus",
+    "provincial_court_pooling",
+    "single_court_volume_limit",
+    "small_court_scarcity",
+    "primary_source_retrieval",
+    "judgment_corpus_assembly",
+    "temporal_survey_scope",
+    "comparative_baseline",
+    "scalable_national_coverage"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "research_scope_growth": [
+      "jurisdictional_expansion",
+      "appellate_family_law_focus",
+      "temporal_survey_scope"
+    ],
+    "pooling_rationale": [
+      "provincial_court_pooling",
+      "single_court_volume_limit",
+      "small_court_scarcity"
+    ],
+    "source_acquisition": [
+      "primary_source_retrieval",
+      "judgment_corpus_assembly"
+    ],
+    "comparative_framework": [
+      "comparative_baseline",
+      "scalable_national_coverage"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

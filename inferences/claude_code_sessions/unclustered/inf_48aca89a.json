@@ -1,0 +1,54 @@
+{
+  "id": "inf_48aca89a",
+  "version": "1.0",
+  "timestamp": "2026-11-28T18:01:47.044118+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "An Android home-directory archive holding a phone backup and an Animal Crossing (star-bridge) game save was kept only as a local file and excluded from git. There were two reasons. It contains the phone's private files, and its size exceeds GitHub's file limit. This follows a wider principle: personal or bulky artefacts should not enter version-controlled public repositories.",
+  "left_keywords": [
+    "local_only_retention",
+    "version_control_exclusion",
+    "privacy_protection",
+    "personal_data_exposure",
+    "file_size_constraint",
+    "platform_limit_mismatch",
+    "artefact_classification",
+    "public_repository_hygiene",
+    "game_save_preservation",
+    "device_backup_archive",
+    "dual_rationale",
+    "generalized_principle"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "storage_decision": [
+      "local_only_retention",
+      "version_control_exclusion",
+      "dual_rationale"
+    ],
+    "privacy_boundary": [
+      "privacy_protection",
+      "personal_data_exposure"
+    ],
+    "technical_constraint": [
+      "file_size_constraint",
+      "platform_limit_mismatch"
+    ],
+    "artefact_nature": [
+      "device_backup_archive",
+      "game_save_preservation",
+      "artefact_classification"
+    ],
+    "repository_governance": [
+      "public_repository_hygiene",
+      "generalized_principle"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

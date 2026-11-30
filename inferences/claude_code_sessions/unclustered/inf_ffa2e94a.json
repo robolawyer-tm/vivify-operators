@@ -1,0 +1,52 @@
+{
+  "id": "inf_ffa2e94a",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:56:26.572560+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The project decided to build tooling first and check accuracy later. Rather than verifying every donor codebook up front, the fusion pipeline would be built end to end on one freely available donor. Divorce in Flanders was proposed because it is open to everyone. The pipeline has four steps: map the court-derived tie fields onto the donor's variables, match a handful of grandparent ties to similar donor families, produce an outcome spread, and record every place the pipeline had to improvise. That list of improvisations was treated as the real output, because it shows what tooling the method still needs. It also gives the project something concrete to discuss with researchers. In the same spirit, the donor inventory doubles as a map of research teams. For each team it notes what their data hold that the project lacks, the one question the project would bring them, and what it could offer back: the published-decision side, the omission counts and the tie tracing.",
+  "left_keywords": [
+    "tooling_before_accuracy",
+    "deferred_verification",
+    "end_to_end_prototype",
+    "open_access_donor",
+    "court_tie_field_mapping",
+    "grandparent_tie_matching",
+    "outcome_distribution",
+    "improvisation_log_as_output",
+    "method_gap_discovery",
+    "researcher_dialogue_artifact",
+    "donor_inventory_as_team_map",
+    "reciprocal_exchange_offer"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "build_first_strategy": [
+      "tooling_before_accuracy",
+      "deferred_verification",
+      "end_to_end_prototype",
+      "open_access_donor"
+    ],
+    "fusion_pipeline_steps": [
+      "court_tie_field_mapping",
+      "grandparent_tie_matching",
+      "outcome_distribution"
+    ],
+    "improvisation_as_insight": [
+      "improvisation_log_as_output",
+      "method_gap_discovery",
+      "researcher_dialogue_artifact"
+    ],
+    "collaborative_mapping": [
+      "donor_inventory_as_team_map",
+      "reciprocal_exchange_offer"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

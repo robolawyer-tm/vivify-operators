@@ -1,0 +1,50 @@
+{
+  "id": "inf_f65a4701",
+  "version": "1.0",
+  "timestamp": "2026-11-27T21:18:32.953071+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A second data source, the NLSY Children and Young Adults (NLSCYA) survey, is being extracted through the NLS Investigator to add depression and mental-health outcome measures. Searching for the depression scale initially failed because NLS variable titles spell it \"CESD\" without a hyphen, so a search for \"CES\" returned nothing. The decision was to include every CESD item from the young adult questionnaire across all survey years, covering felt depressed, felt sad and related items, since these are the young adults' own depression reports. Extra items were judged harmless.",
+  "left_keywords": [
+    "secondary_data_source",
+    "mental_health_outcomes",
+    "depression_measurement",
+    "variable_naming_convention",
+    "search_failure",
+    "hyphenation_mismatch",
+    "inclusive_item_selection",
+    "longitudinal_coverage",
+    "self_reported_depression",
+    "overinclusion_tolerance",
+    "data_extraction_workflow"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "data_source_expansion": [
+      "secondary_data_source",
+      "data_extraction_workflow",
+      "mental_health_outcomes"
+    ],
+    "search_friction": [
+      "search_failure",
+      "variable_naming_convention",
+      "hyphenation_mismatch"
+    ],
+    "depression_construct": [
+      "depression_measurement",
+      "self_reported_depression"
+    ],
+    "inclusion_strategy": [
+      "inclusive_item_selection",
+      "longitudinal_coverage",
+      "overinclusion_tolerance"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

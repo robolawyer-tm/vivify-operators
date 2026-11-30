@@ -1,0 +1,50 @@
+{
+  "id": "inf_9210dd04",
+  "version": "1.0",
+  "timestamp": "2026-11-22T05:03:32.348623+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The prototype work was divided between the two agents. Codex built the study map and two simulated families under prototype/study and prototype/simulated. Claude then combined these pieces into a merged trace using a trace-building script. Splitting the work this way let each agent own separate parts, with the merged trace serving as the integration step that checks the combined result.",
+  "left_keywords": [
+    "division_of_labor",
+    "agent_ownership",
+    "modular_separation",
+    "parallel_construction",
+    "study_mapping",
+    "simulated_families",
+    "prototype_scaffolding",
+    "trace_merging",
+    "scripted_assembly",
+    "integration_checkpoint",
+    "combined_result_validation"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "work_partitioning": [
+      "division_of_labor",
+      "agent_ownership",
+      "modular_separation",
+      "parallel_construction"
+    ],
+    "prototype_components": [
+      "study_mapping",
+      "simulated_families",
+      "prototype_scaffolding"
+    ],
+    "integration_synthesis": [
+      "trace_merging",
+      "scripted_assembly"
+    ],
+    "verification_role": [
+      "integration_checkpoint",
+      "combined_result_validation"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

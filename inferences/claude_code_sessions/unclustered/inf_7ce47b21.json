@@ -1,0 +1,55 @@
+{
+  "id": "inf_7ce47b21",
+  "version": "1.0",
+  "timestamp": "2026-11-20T06:30:25.590789+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "A blind-check calibration exercise in the private_field/family/blind_absorbed work, tracked in files named CALIB_2 through CALIB_4, failed its threshold. The tool referred to as clef matched only 6 of 10 stored reference codes, and a comparison against Gemini was also part of the check. Results were being added to a running draft document, DRAFT_BLIND_ABSORBED.md, so the calibration outcomes stay recorded as part of the blind-absorbed investigation rather than being thrown away.",
+  "left_keywords": [
+    "blind_calibration",
+    "threshold_failure",
+    "reference_code_mismatch",
+    "partial_match_rate",
+    "cross_model_comparison",
+    "tool_reliability_doubt",
+    "outcome_preservation",
+    "running_draft_record",
+    "failure_as_evidence",
+    "iterative_calibration_series",
+    "investigation_continuity"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "calibration_failure": [
+      "blind_calibration",
+      "threshold_failure",
+      "iterative_calibration_series"
+    ],
+    "match_accuracy": [
+      "reference_code_mismatch",
+      "partial_match_rate",
+      "tool_reliability_doubt"
+    ],
+    "comparative_validation": [
+      "cross_model_comparison",
+      "tool_reliability_doubt"
+    ],
+    "record_keeping": [
+      "outcome_preservation",
+      "running_draft_record",
+      "failure_as_evidence"
+    ],
+    "investigative_arc": [
+      "investigation_continuity",
+      "iterative_calibration_series",
+      "failure_as_evidence"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "inf_f89366f6",
+  "version": "1.0",
+  "timestamp": "2026-11-13T19:49:05.576981+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The Canadian relocation case pools, drawn from several provincial courts, were found to be exhausted for the purposes of the theory. The decision was therefore made to test the distance finding out of jurisdiction, using United States relocation opinions as an independent sample. This pivot treats a foreign jurisdiction as a replication set. It checks whether the near-versus-far pattern holds beyond the courts where it was first observed, instead of reusing data that had already shaped the hypothesis.",
+  "left_keywords": [
+    "data_exhaustion",
+    "provincial_case_pools",
+    "out_of_jurisdiction_testing",
+    "independent_sample",
+    "replication_set",
+    "foreign_jurisdiction_validation",
+    "distance_effect",
+    "near_far_pattern",
+    "generalizability_check",
+    "hypothesis_contamination_avoidance",
+    "methodological_pivot"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "source_depletion": [
+      "data_exhaustion",
+      "provincial_case_pools"
+    ],
+    "cross_jurisdiction_replication": [
+      "out_of_jurisdiction_testing",
+      "independent_sample",
+      "replication_set",
+      "foreign_jurisdiction_validation"
+    ],
+    "relocation_distance_finding": [
+      "distance_effect",
+      "near_far_pattern"
+    ],
+    "inferential_integrity": [
+      "generalizability_check",
+      "hypothesis_contamination_avoidance",
+      "methodological_pivot"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

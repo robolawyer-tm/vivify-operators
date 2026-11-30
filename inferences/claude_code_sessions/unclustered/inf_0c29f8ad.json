@@ -1,0 +1,50 @@
+{
+  "id": "inf_0c29f8ad",
+  "version": "1.0",
+  "timestamp": "2026-11-02T00:51:34.138768+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The session investigates whether family-court opinions, specifically Divorce Act cases, lose information about family bonds and about what events actually did to the people involved. The question treats a written judicial opinion as a lossy record: it may report that events occurred while leaving out their effects on relationships. This matters because any theory built on such opinions needs to account for what the text fails to preserve.",
+  "left_keywords": [
+    "judicial_opinion_lossiness",
+    "record_incompleteness",
+    "relational_bond_erasure",
+    "lived_impact_omission",
+    "event_effect_gap",
+    "occurrence_without_consequence",
+    "family_court_inquiry",
+    "divorce_act_corpus",
+    "theory_data_limits",
+    "accounting_for_absence"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "lossy_legal_record": [
+      "judicial_opinion_lossiness",
+      "record_incompleteness"
+    ],
+    "missing_human_meaning": [
+      "relational_bond_erasure",
+      "lived_impact_omission"
+    ],
+    "event_versus_effect": [
+      "event_effect_gap",
+      "occurrence_without_consequence"
+    ],
+    "investigative_domain": [
+      "family_court_inquiry",
+      "divorce_act_corpus"
+    ],
+    "theoretical_accountability": [
+      "theory_data_limits",
+      "accounting_for_absence"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

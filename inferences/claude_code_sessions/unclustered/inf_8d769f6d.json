@@ -1,0 +1,52 @@
+{
+  "id": "inf_8d769f6d",
+  "version": "1.0",
+  "timestamp": "2026-11-18T18:38:32.416127+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Several evidence sources were proposed for estimating omissions:\n- Traces inside the data, such as published decisions that mention unpublished consent orders, which give a sample of the settled layer that can't be seen directly.\n- Outside court filing statistics, set against published decisions, to give a publication rate.\n- Overlap between two independent search routes, such as CanLII and another database, to measure how much each one misses.\n- Contradictions between findings in the gap ledger, treated as signals of missing data in the spirit of \"distributed contradiction\".\n\nThe first mechanism to test end to end is unpublished-order traces in the Nova Scotia decisions already held, since it needs no new source. The model stays in the Pydantic ledger, and graph tools like Neo4j and PyG are judged unnecessary at this scale.",
+  "left_keywords": [
+    "omission_estimation",
+    "unobserved_settled_layer",
+    "internal_data_traces",
+    "publication_rate",
+    "external_filing_baseline",
+    "cross_source_overlap",
+    "coverage_gap_measurement",
+    "contradiction_as_signal",
+    "distributed_contradiction",
+    "minimal_viable_test",
+    "existing_corpus_leverage",
+    "scale_appropriate_tooling"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "hidden_data_problem": [
+      "omission_estimation",
+      "unobserved_settled_layer",
+      "coverage_gap_measurement"
+    ],
+    "inference_from_within": [
+      "internal_data_traces",
+      "contradiction_as_signal",
+      "distributed_contradiction"
+    ],
+    "external_calibration": [
+      "publication_rate",
+      "external_filing_baseline",
+      "cross_source_overlap"
+    ],
+    "pragmatic_sequencing": [
+      "minimal_viable_test",
+      "existing_corpus_leverage",
+      "scale_appropriate_tooling"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

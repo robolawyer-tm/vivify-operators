@@ -1,0 +1,54 @@
+{
+  "id": "inf_31e186f3",
+  "version": "1.0",
+  "timestamp": "2026-11-27T21:18:08.420139+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The validation design takes a holdout approach. Outcomes for court-involved families are predicted using only non-court families matched on shared bridge fields. Those predictions are then compared with what the court families actually report, which measures how far the assumptions fail and yields corrected reference data. Outcomes are expressed as aggregate cells keyed by situation, such as father's side, far distance and parents split, with proportions for contact kept, reduced or stopped. The coded methods are fixed and frozen before any data is processed, which guards against post-hoc fitting.",
+  "left_keywords": [
+    "holdout_validation",
+    "out_of_sample_prediction",
+    "bridge_field_matching",
+    "non_court_proxy",
+    "predicted_vs_reported",
+    "assumption_failure_measurement",
+    "reference_data_correction",
+    "situational_aggregate_cells",
+    "contact_outcome_proportions",
+    "frozen_coding_methods",
+    "preregistration_discipline",
+    "post_hoc_fitting_guard"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "validation_architecture": [
+      "holdout_validation",
+      "out_of_sample_prediction",
+      "predicted_vs_reported"
+    ],
+    "population_bridging": [
+      "bridge_field_matching",
+      "non_court_proxy"
+    ],
+    "error_calibration": [
+      "assumption_failure_measurement",
+      "reference_data_correction"
+    ],
+    "outcome_representation": [
+      "situational_aggregate_cells",
+      "contact_outcome_proportions"
+    ],
+    "methodological_integrity": [
+      "frozen_coding_methods",
+      "preregistration_discipline",
+      "post_hoc_fitting_guard"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

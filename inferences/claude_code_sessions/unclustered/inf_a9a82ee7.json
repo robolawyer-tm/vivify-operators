@@ -1,0 +1,55 @@
+{
+  "id": "inf_a9a82ee7",
+  "version": "1.0",
+  "timestamp": "2026-11-22T05:04:16.365103+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The data directory was organized to separate raw inputs, and its README was updated to document the layout. A raw anthropology-layer dataset file was added under data/raw. An empty folder was kept in version control with a .gitkeep placeholder, since git does not track empty directories. This structure prepares the project to ingest layered reference data in a predictable place.",
+  "left_keywords": [
+    "raw_input_separation",
+    "directory_organization",
+    "layout_documentation",
+    "readme_update",
+    "anthropology_layer_dataset",
+    "raw_data_addition",
+    "empty_directory_persistence",
+    "gitkeep_placeholder",
+    "version_control_limitation",
+    "ingestion_readiness",
+    "layered_reference_data",
+    "predictable_data_location"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "structural_organization": [
+      "raw_input_separation",
+      "directory_organization",
+      "predictable_data_location"
+    ],
+    "documentation_clarity": [
+      "layout_documentation",
+      "readme_update"
+    ],
+    "dataset_introduction": [
+      "anthropology_layer_dataset",
+      "raw_data_addition",
+      "layered_reference_data"
+    ],
+    "version_control_workaround": [
+      "empty_directory_persistence",
+      "gitkeep_placeholder",
+      "version_control_limitation"
+    ],
+    "pipeline_preparation": [
+      "ingestion_readiness",
+      "predictable_data_location"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

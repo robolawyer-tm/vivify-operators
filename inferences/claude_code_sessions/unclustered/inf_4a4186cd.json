@@ -1,0 +1,46 @@
+{
+  "id": "inf_4a4186cd",
+  "version": "1.0",
+  "timestamp": "2026-11-13T19:49:12.314573+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "In the US relocation sample, ties to relatives were coded across opinions as either near or far, with roughly 71 near and 60 far. Six opinions were excluded because they lacked a usable ruling on the relative's tie. Excluding opinions without a clear ruling keeps the comparison from being diluted by cases that never decided the question being measured.",
+  "left_keywords": [
+    "relocation_case_sample",
+    "kinship_tie_coding",
+    "proximity_dichotomy",
+    "near_far_distribution",
+    "ruling_clarity_criterion",
+    "case_exclusion",
+    "undecided_question_filtering",
+    "comparison_dilution_risk",
+    "measurement_validity"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "sample_scope": [
+      "relocation_case_sample",
+      "case_exclusion"
+    ],
+    "tie_classification": [
+      "kinship_tie_coding",
+      "proximity_dichotomy",
+      "near_far_distribution"
+    ],
+    "inclusion_criteria": [
+      "ruling_clarity_criterion",
+      "undecided_question_filtering"
+    ],
+    "analytic_integrity": [
+      "comparison_dilution_risk",
+      "measurement_validity"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

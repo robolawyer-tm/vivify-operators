@@ -1,0 +1,54 @@
+{
+  "id": "inf_6ba00712",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:49:39.435475+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The add_photos wrapper in sys_adm is not self-contained. It delegates to the real script and the site data in a separate local folder, ~/sites/johnbessa_info, so it only works on a machine that also has that folder. This split between a versioned wrapper and an unversioned site directory is a deployment and portability limitation worth remembering when the tooling is moved or reproduced elsewhere.",
+  "left_keywords": [
+    "wrapper_delegation",
+    "external_dependency",
+    "non_self_containment",
+    "host_bound_execution",
+    "local_data_coupling",
+    "versioned_unversioned_split",
+    "state_outside_version_control",
+    "portability_limitation",
+    "deployment_fragility",
+    "migration_risk",
+    "reproducibility_gap",
+    "operational_memory"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "indirection_architecture": [
+      "wrapper_delegation",
+      "non_self_containment",
+      "external_dependency"
+    ],
+    "environment_coupling": [
+      "host_bound_execution",
+      "local_data_coupling"
+    ],
+    "version_control_boundary": [
+      "versioned_unversioned_split",
+      "state_outside_version_control"
+    ],
+    "portability_constraints": [
+      "portability_limitation",
+      "deployment_fragility",
+      "reproducibility_gap"
+    ],
+    "relocation_caution": [
+      "migration_risk",
+      "operational_memory"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

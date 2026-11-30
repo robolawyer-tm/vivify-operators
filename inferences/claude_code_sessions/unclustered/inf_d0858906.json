@@ -1,0 +1,50 @@
+{
+  "id": "inf_d0858906",
+  "version": "1.0",
+  "timestamp": "2026-11-18T21:24:55.439762+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "The vivify-operators repository is shared with the helper agent as a read-only snapshot rather than a clone. The inferences directory is deliberately left out of what the outside agent can see. An early attempt failed verification because the workspace copy was a full git clone, so its history still held the excluded files and it had a git remote. The fix was to remove the clone and regenerate a plain snapshot marked by a SNAPSHOT.txt file, with no git history and no inferences. All checks passed after that.",
+  "left_keywords": [
+    "readonly_snapshot_sharing",
+    "deliberate_exclusion",
+    "outside_agent_boundary",
+    "clone_history_leakage",
+    "residual_git_remote",
+    "verification_failure",
+    "clone_removal",
+    "snapshot_regeneration",
+    "snapshot_marker_file",
+    "history_free_copy",
+    "checks_passed"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "access_boundary": [
+      "readonly_snapshot_sharing",
+      "deliberate_exclusion",
+      "outside_agent_boundary"
+    ],
+    "isolation_breach": [
+      "clone_history_leakage",
+      "residual_git_remote",
+      "verification_failure"
+    ],
+    "remediation": [
+      "clone_removal",
+      "snapshot_regeneration",
+      "snapshot_marker_file"
+    ],
+    "verified_isolation": [
+      "history_free_copy",
+      "checks_passed"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

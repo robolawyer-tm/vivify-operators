@@ -1,0 +1,50 @@
+{
+  "id": "inf_6c3a3579",
+  "version": "1.0",
+  "timestamp": "2026-11-22T05:04:03.247217+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "At the end of a work step, the session state was saved to memory and the related repositories (pillars and vivify-operators) were checked for uncommitted or unpushed changes. The only tracked change was the pillars capture inbox. This wrap-up routine keeps step boundaries clean and preserves context across sessions, supported by restored save-session and wrapup skills and a project memory note on metadata blending.",
+  "left_keywords": [
+    "session_state_persistence",
+    "cross_session_continuity",
+    "repository_hygiene_check",
+    "uncommitted_change_audit",
+    "isolated_tracked_change",
+    "capture_inbox_update",
+    "step_boundary_closure",
+    "wrapup_ritual",
+    "skill_restoration",
+    "metadata_blending_note",
+    "memory_anchoring"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "context_preservation": [
+      "session_state_persistence",
+      "cross_session_continuity",
+      "memory_anchoring"
+    ],
+    "repository_audit": [
+      "repository_hygiene_check",
+      "uncommitted_change_audit",
+      "isolated_tracked_change",
+      "capture_inbox_update"
+    ],
+    "boundary_discipline": [
+      "step_boundary_closure",
+      "wrapup_ritual"
+    ],
+    "supporting_tooling": [
+      "skill_restoration",
+      "metadata_blending_note"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

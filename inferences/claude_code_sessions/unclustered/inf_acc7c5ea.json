@@ -1,0 +1,50 @@
+{
+  "id": "inf_acc7c5ea",
+  "version": "1.0",
+  "timestamp": "2026-11-03T22:58:40.944657+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Withdrawing event-level weighing and keeping only tie-level description was a decision about what the family-court analysis could honestly claim. In the fresh-case check, the tie-level reading held up at 93%, but the 10 test cases had already been seen. Only 22 opinions matched the fresh-case filter, leaving 12 after excluding those, which was flagged as thin. Each record's own disposition was also defined and kept out of the weighed count. That disposition is the event where the court writing the opinion dismisses or allows the appeal, and excluding it stops the court's own ruling from being counted as weighing of a relationship. The tested, usable result is the tie-level description: about 25% of parent ties and about two-thirds of other ties were not weighed in the reasoning.",
+  "left_keywords": [
+    "claim_scope_restraint",
+    "event_level_withdrawal",
+    "tie_level_retention",
+    "validation_contamination",
+    "thin_fresh_sample",
+    "holdout_exclusion",
+    "self_disposition_exclusion",
+    "ruling_weighing_separation",
+    "parent_tie_unweighed_share",
+    "nonparent_tie_unweighed_majority",
+    "reasoning_omission_pattern"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "analytic_honesty": [
+      "claim_scope_restraint",
+      "event_level_withdrawal",
+      "tie_level_retention"
+    ],
+    "validation_limits": [
+      "validation_contamination",
+      "thin_fresh_sample",
+      "holdout_exclusion"
+    ],
+    "measurement_boundary": [
+      "self_disposition_exclusion",
+      "ruling_weighing_separation"
+    ],
+    "relational_weighing_findings": [
+      "parent_tie_unweighed_share",
+      "nonparent_tie_unweighed_majority",
+      "reasoning_omission_pattern"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

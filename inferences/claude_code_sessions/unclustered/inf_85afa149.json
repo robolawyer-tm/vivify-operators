@@ -1,0 +1,48 @@
+{
+  "id": "inf_85afa149",
+  "version": "1.0",
+  "timestamp": "2026-11-02T00:51:49.696018+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Results from the family-court analysis are checked by hand against the opinions themselves, using paragraph-level evidence and verdicts such as WRONG. A quote validation check also appears to flag answers whose quoted text cannot be found in the opinion by setting quote_ok to false, and a skipped run is noted in connection with this. Together, these checks ground the findings in the source text and guard against unsupported quotes or overly generous readings, such as one flagged paragraph described as still generous on timing.",
+  "left_keywords": [
+    "manual_verification",
+    "paragraph_level_evidence",
+    "verdict_labeling",
+    "quote_validation",
+    "fabricated_quote_detection",
+    "skipped_run_gap",
+    "source_grounding",
+    "opinion_fidelity",
+    "overgenerous_reading",
+    "timing_leniency"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "human_review": [
+      "manual_verification",
+      "paragraph_level_evidence",
+      "verdict_labeling"
+    ],
+    "automated_quote_checking": [
+      "quote_validation",
+      "fabricated_quote_detection",
+      "skipped_run_gap"
+    ],
+    "textual_anchoring": [
+      "source_grounding",
+      "opinion_fidelity"
+    ],
+    "interpretive_bias_guarding": [
+      "overgenerous_reading",
+      "timing_leniency"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "inf_32bef30e",
+  "version": "1.0",
+  "timestamp": "2026-11-26T19:56:51.380236+00:00",
+  "source": "claude_session",
+  "case_id": null,
+  "raw_text": "Pairfam, the German Family Panel, was chosen as the sibling donor because its roster records each sibling's type (full, half, step or adoptive). It also records contact frequency, closeness, travel time, and how long the siblings lived together before age 18. The answer \"never or a short time\" living together corresponds directly to the court finding of a half-sibling left in another household. Travel time approximates the near/far coding used on court cases. A separate \"never had contact\" answer lets ties that never formed be distinguished from ties that ended. Published work using pairfam finds weaker contact among half-siblings who grew up apart, which points the same way as the court finding. Known gaps are that pairfam cannot show which parent a half-sibling shares, it gives limited timing, and it consists of retrospective adult reports from German families with no court linkage.",
+  "left_keywords": [
+    "sibling_donor_selection",
+    "sibling_type_roster",
+    "relational_closeness_measures",
+    "coresidence_duration",
+    "split_household_correspondence",
+    "proximity_proxy",
+    "never_formed_vs_ended_ties",
+    "convergent_external_evidence",
+    "half_sibling_contact_weakness",
+    "shared_parent_unobserved",
+    "retrospective_report_limits",
+    "no_court_linkage"
+  ],
+  "right_keywords": [],
+  "clumps": {
+    "donor_rationale": [
+      "sibling_donor_selection",
+      "sibling_type_roster",
+      "relational_closeness_measures"
+    ],
+    "construct_mapping": [
+      "coresidence_duration",
+      "split_household_correspondence",
+      "proximity_proxy"
+    ],
+    "tie_trajectory": [
+      "never_formed_vs_ended_ties",
+      "half_sibling_contact_weakness"
+    ],
+    "external_validation": [
+      "convergent_external_evidence",
+      "half_sibling_contact_weakness"
+    ],
+    "data_limitations": [
+      "shared_parent_unobserved",
+      "retrospective_report_limits",
+      "no_court_linkage"
+    ]
+  },
+  "category_paths": [],
+  "tension_score": null,
+  "guardrail_actions": {},
+  "left_pass": {
+    "_model": "claude-opus-5-5",
+    "_operator": "vivify.py"
+  }
+}
