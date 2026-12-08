@@ -52,6 +52,7 @@ def draw():
             {"order": 3, "who": "mother", "with_child": "yes", "from_to": "unstated", "distance": "unstated",
              "made_by": "landlord", "outcome": "unstated", "child_view": "unstated", "words": "evicted"},
         ],
+        "voice": {"narrator": "the court", "child_heard": "reported", "child_words": "none"},
         "rationale": "The father and the paternal side moved out of the child's daily life.",
         "confidence": 0.7,
     }
@@ -80,6 +81,13 @@ check("out-of-set made_by and non-bool with_child kept and named",
       bad.get("_off_vocabulary"))
 check("no moves -> main_move None", fm.parse({"people": [], "moves": []})["main_move"] is None)
 check("operator provenance", out["_operator"] == "family_map_operator.py")
+
+print("voice")
+check("voice kept", out["voice"] == {"narrator": "the court", "child_heard": "reported", "child_words": "none"}, out["voice"])
+v = fm.voice({"narrator": "a parent", "child_heard": "indirect", "child_words": "none"})
+check("out-of-set child_heard kept and named", v["child_heard"] == "indirect" and v.get("_off_vocabulary") == ["child_heard"])
+check("missing voice -> None", fm.parse({"people": [], "moves": []})["voice"] is None)
+check("prompt: proposed move made_by is the proposer", "who proposed\n                it" in fm.PROMPT)
 
 print("gate")
 try:
@@ -128,3 +136,4 @@ print("all passed")
 
 # llm: claude-opus-5-5 | 2026-12-06 | vivify-operators/tests/test_family_map.py | created: tests for family_map_operator on made-up data
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/tests/test_family_map.py | professional leaving is not moved_out
+# llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/tests/test_family_map.py | voice block and proposed-move wording

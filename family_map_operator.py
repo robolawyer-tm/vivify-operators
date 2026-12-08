@@ -24,6 +24,10 @@ child's residence.
 - Moves keep made_by in bond_operator's vocabulary, so the two can be read together
 - main_move is DERIVED in code (the earliest move in the family's chronology), not asked:
   bond_operator found a model handed its one summary value to the last procedural act
+- voice (narrator, child_heard, child_words): the round trip's clearest remaining loss was the
+  child's own voice passing to a parent or a judge (Codex blind scoring rt_001, 2026-12-08)
+- made_by for a proposed move is who proposed it; the institution's answer is outcome (Codex
+  map check fm_002 split 75% on exactly this)
 - Roles only, never names (the source's anonymisation holds)
 - One draw (call_and_validate): the lists do not vote by mode; voting is deferred until a
   measure for list agreement exists. Out-of-set values are kept and named in
@@ -44,6 +48,7 @@ CIRCLES = ("intimate", "sympathy_group", "village", "institution", "gone", "unst
 MADE_BY = ("institution", "members", "one_member", "others")
 OUTCOME = ("allowed", "refused", "reversed", "pending", "not_before_institution", "unstated")
 CHILD_VIEW = ("wanted", "opposed", "mixed", "unstated")
+CHILD_HEARD = ("direct", "reported", "none")
 
 PROMPT = """You are drawing the family map of one account: who is in the child's life, how close,
 and who moved.
@@ -72,16 +77,26 @@ moves — every move of home in the text, in the order it happened in the family
   with_child  — true if the focal child moved with them, false if not
   from_to     — where from and to, in the text's own words, or "unstated"
   distance    — the distance or travel time as the text gives it, or "unstated"
-  made_by     — who made the move happen:
+  made_by     — who made the move happen, or for a move that was only proposed, who proposed
+                it (what the institution did with it goes in outcome, not here):
                 one_member  — one member of the family, on their own
                 members     — family members together, by agreement
                 institution — a court or agency, by its decision or permission
                 others      — someone outside the family and the institution (an employer,
-                              the military, a landlord)
+                              the military, a landlord), including a posting or transfer
   outcome     — what became of the move, if it came before an institution:
                 allowed | refused | reversed | pending | not_before_institution | unstated
   child_view  — what the focal child wanted about this move: wanted | opposed | mixed | unstated
   words       — a short quote from the text
+
+voice — who tells the account, and how the focal child is heard in it:
+  narrator    — the role of the person telling it (the court, the focal child, a parent, a
+                researcher, a sibling), as the text shows it
+  child_heard — direct   : the focal child's own words are given (quoted or first person)
+                reported : the child's views are given only through someone else (a report, a
+                           lawyer, a judge, a parent)
+                none     : the child's views do not appear
+  child_words — the child's own words, a short quote, or "none"
 
 Text:
 {text}
@@ -94,6 +109,7 @@ Return ONLY valid JSON:
              "distance": "<words>", "made_by": "<one_member|members|institution|others>",
              "outcome": "<allowed|refused|reversed|pending|not_before_institution|unstated>",
              "child_view": "<wanted|opposed|mixed|unstated>", "words": "<quote>"}}],
+  "voice": {{"narrator": "<role>", "child_heard": "<direct|reported|none>", "child_words": "<quote or none>"}},
   "rationale": "<one sentence: how the map changed between before and after>",
   "confidence": <0.0-1.0>
 }}
@@ -149,6 +165,17 @@ def main_move(mvs: list):
     return mvs[0] if mvs else None
 
 
+def voice(raw) -> dict | None:
+    """Who tells the account and how the focal child is heard (out-of-set child_heard kept and named)."""
+    if not isinstance(raw, dict):
+        return None
+    rec = {k: raw.get(k) for k in ("narrator", "child_heard", "child_words")}
+    off = _off(rec, {"child_heard": CHILD_HEARD})
+    if off:
+        rec["_off_vocabulary"] = off
+    return rec
+
+
 def parse(result: dict) -> dict:
     ppl = people(result.get("people"))
     mvs = moves(result.get("moves"))
@@ -160,6 +187,7 @@ def parse(result: dict) -> dict:
         "moves": mvs,
         "main_move": ({k: mm.get(k) for k in ("who", "with_child", "made_by", "outcome", "child_view")}
                       if mm else None),
+        "voice": voice(result.get("voice")),
         "rationale": result.get("rationale"),
         "confidence": result.get("confidence"),
         "_model": result.get("_model"),
@@ -203,3 +231,4 @@ if __name__ == "__main__":
 
 # llm: claude-opus-5-5 | 2026-12-06 | vivify-operators/family_map_operator.py | created: family circle (before/after, LOGOS layers) and who-moved coordinates, demanded by the reify round trip
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | moved_out excludes people present by office before or after (Codex check fm_002)
+# llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | voice block (narrator, child_heard, child_words); made_by for a proposed move = proposer; postings = others
