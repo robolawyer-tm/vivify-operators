@@ -107,7 +107,7 @@ def _off(rec, enums):
 
 def people(raw: list) -> list:
     """Person records: role, circle before and after, words; moved_out marks a person whose
-    circle got further from the child (the loss the goal is about)."""
+    circle got further from the child (the loss the goal is about), never someone present by office."""
     rank = {c: i for i, c in enumerate(("intimate", "sympathy_group", "village", "institution", "gone"))}
     out = []
     for p in raw or []:
@@ -118,7 +118,10 @@ def people(raw: list) -> list:
         if off:
             rec["_off_vocabulary"] = off
         b, a = rank.get(rec["before"]), rank.get(rec["after"])
-        rec["moved_out"] = (b is not None and a is not None and a > b and rec["after"] != "institution")
+        # a professional arriving or leaving is not a family bond lost (Codex check fm_002, 2026-12-08:
+        # a contact supervisor leaving was flagged as moved out)
+        rec["moved_out"] = (b is not None and a is not None and a > b
+                            and "institution" not in (rec["before"], rec["after"]))
         out.append(rec)
     return out
 
@@ -199,3 +202,4 @@ if __name__ == "__main__":
               f"moves={len(fm.get('moves', []))} main_move={mm.get('who')}/{mm.get('made_by')}/{mm.get('outcome')}")
 
 # llm: claude-opus-5-5 | 2026-12-06 | vivify-operators/family_map_operator.py | created: family circle (before/after, LOGOS layers) and who-moved coordinates, demanded by the reify round trip
+# llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | moved_out excludes people present by office before or after (Codex check fm_002)

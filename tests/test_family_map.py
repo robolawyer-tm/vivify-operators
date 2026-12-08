@@ -2,7 +2,7 @@
 """Focused test: family_map records circles before and after, moves in order, derives the main move, and passes the gate.
 
 - people keep their role in the text's words; moved_out marks a circle further from the child
-- moving to institution is not counted as moving out (a professional arriving is not a loss)
+- a person present by office (institution before or after) is never counted as moving out
 - out-of-set circles and move values are kept and named in _off_vocabulary, never dropped
 - moves sort by the family's chronology; main_move is the earliest
 - the gate accepts a well-formed draw and rejects a paragraph smuggled into a string
@@ -65,6 +65,8 @@ check("father intimate -> sympathy_group is moved_out", roles["father"]["moved_o
 check("grandmother sympathy_group -> gone is moved_out", roles["paternal grandmother"]["moved_out"] is True)
 check("mother unchanged is not moved_out", roles["mother"]["moved_out"] is False)
 check("lawyer arriving as institution is not moved_out", roles["child's lawyer"]["moved_out"] is False)
+gone_prof = fm.people([{"role": "contact supervisor", "before": "institution", "after": "gone"}])[0]
+check("professional leaving (institution -> gone) is not moved_out", gone_prof["moved_out"] is False)
 check("out-of-set circle kept and named", roles["stepfather"].get("_off_vocabulary") == ["before"]
       and roles["stepfather"]["before"] == "nearby")
 check("moved_out list", out["moved_out"] == ["father", "paternal grandmother"], out["moved_out"])
@@ -125,3 +127,4 @@ if failures:
 print("all passed")
 
 # llm: claude-opus-5-5 | 2026-12-06 | vivify-operators/tests/test_family_map.py | created: tests for family_map_operator on made-up data
+# llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/tests/test_family_map.py | professional leaving is not moved_out
