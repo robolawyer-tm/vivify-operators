@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""
+family_map_operator.py — the family map: which circle each person sits in, and who moved
+
+Reads an account and records two things the other operators drop: every person in it,
+by role, with the circle of the child's life they sat in before the events and at the
+end; and every move of home, with who moved, who made it happen and what became of it.
+Attaches a top-level family_map block to the inference JSON.
+
+Demanded by the field, not theory first: the readings-only round trip on 23 public
+family accounts (depth cameos, 2026-12-04) lost kin roles in 9 of 17 accounts
+that named them and lost or blurred who moved in 8 of 14, while force and outcome came
+back in 19 of 23 and 17 of 21. The SIN'98 tests (2026-12-03) found the same two things
+carry weight in survey width: distance thins contact, and the wider family follows the
+child's residence.
+
+- Circles are LOGOS's own social layers (pillars/logos/logos_social_v01.json: intimate 5,
+  sympathy_group 15, village 150), placed around the child the account is about, plus
+  institution for people present by office (structural_operator's institution layer).
+  No new taxonomy: the circle is where the person sits in the child's life, not a kin type
+- Kin roles stay in the text's own words (role), never mapped to a kin vocabulary
+- Before and after are read separately: a parent going from intimate to sympathy_group is
+  the loss the family-court goal is about, and a single circle would hide it
+- Moves keep made_by in bond_operator's vocabulary, so the two can be read together
+- main_move is DERIVED in code (the earliest move in the family's chronology), not asked:
+  bond_operator found a model handed its one summary value to the last procedural act
+- Roles only, never names (the source's anonymisation holds)
+- One draw (call_and_validate): the lists do not vote by mode; voting is deferred until a
+  measure for list agreement exists. Out-of-set values are kept and named in
+  _off_vocabulary (record, don't forbid)
+
+_src: reify round trip on 23 depth cameos (2026-12-04); SIN'98 S1-S3 (2026-12-03)
+"""
+
+import sys
+import json
+import argparse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "lib"))
+from vivify_core import read_json, attach_text, write_json, call_and_validate, LLMUnavailable
+
+CIRCLES = ("intimate", "sympathy_group", "village", "institution", "gone", "unstated")
+MADE_BY = ("institution", "members", "one_member", "others")
+OUTCOME = ("allowed", "refused", "reversed", "pending", "not_before_institution", "unstated")
+CHILD_VIEW = ("wanted", "opposed", "mixed", "unstated")
+
+PROMPT = """You are drawing the family map of one account: who is in the child's life, how close,
+and who moved.
+
+The account is about a child or children (if several, the one the account follows most:
+the focal child). Refer to people by role only (mother, father, stepmother, maternal
+grandmother, older half-brother, the child's lawyer), never by name or initials.
+
+people — EVERY person the text mentions in the child's life, including the focal child,
+family, the wider family, people known through the community, and people present by
+office. For each, the circle of the child's life they sat in, read separately for
+before the events the text is about and at its end:
+  intimate        — lives with the child, or cares for the child most days
+  sympathy_group  — close to the child but not in daily life (a parent living elsewhere
+                    with regular contact, grandparents, siblings in another home)
+  village         — known through the child's community (school, neighbours, church, sport)
+  institution     — present by office (judge, lawyer, social worker, assessor, police)
+  gone            — no longer in the child's life at all (contact ended, died, cut off)
+  unstated        — the text does not show it
+Put each person where the text shows them, whatever their kin role: a grandparent who
+raises the child is intimate; a parent with no contact is gone.
+
+moves — every move of home in the text, in the order it happened in the family's life:
+  order       — 1, 2, 3 ... in the family's own chronology
+  who         — the role(s) who moved
+  with_child  — true if the focal child moved with them, false if not
+  from_to     — where from and to, in the text's own words, or "unstated"
+  distance    — the distance or travel time as the text gives it, or "unstated"
+  made_by     — who made the move happen:
+                one_member  — one member of the family, on their own
+                members     — family members together, by agreement
+                institution — a court or agency, by its decision or permission
+                others      — someone outside the family and the institution (an employer,
+                              the military, a landlord)
+  outcome     — what became of the move, if it came before an institution:
+                allowed | refused | reversed | pending | not_before_institution | unstated
+  child_view  — what the focal child wanted about this move: wanted | opposed | mixed | unstated
+  words       — a short quote from the text
+
+Text:
+{text}
+
+Return ONLY valid JSON:
+{{
+  "focal_child": "<role, e.g. 'daughter aged 13'>",
+  "people": [{{"role": "<role>", "before": "<circle>", "after": "<circle>", "words": "<short quote>"}}],
+  "moves": [{{"order": <n>, "who": "<role(s)>", "with_child": <true|false>, "from_to": "<words>",
+             "distance": "<words>", "made_by": "<one_member|members|institution|others>",
+             "outcome": "<allowed|refused|reversed|pending|not_before_institution|unstated>",
+             "child_view": "<wanted|opposed|mixed|unstated>", "words": "<quote>"}}],
+  "rationale": "<one sentence: how the map changed between before and after>",
+  "confidence": <0.0-1.0>
+}}
+"""
+
+
+def _off(rec, enums):
+    """Names of fields whose value is present but outside its set (kept, not dropped)."""
+    return [k for k, allowed in enums.items() if rec.get(k) is not None and rec[k] not in allowed]
+
+
+def people(raw: list) -> list:
+    """Person records: role, circle before and after, words; moved_out marks a person whose
+    circle got further from the child (the loss the goal is about)."""
+    rank = {c: i for i, c in enumerate(("intimate", "sympathy_group", "village", "institution", "gone"))}
+    out = []
+    for p in raw or []:
+        if not isinstance(p, dict):
+            continue
+        rec = {k: p.get(k) for k in ("role", "before", "after", "words")}
+        off = _off(rec, {"before": CIRCLES, "after": CIRCLES})
+        if off:
+            rec["_off_vocabulary"] = off
+        b, a = rank.get(rec["before"]), rank.get(rec["after"])
+        rec["moved_out"] = (b is not None and a is not None and a > b and rec["after"] != "institution")
+        out.append(rec)
+    return out
+
+
+def moves(raw: list) -> list:
+    """Move records in the family's chronology; unordered moves sort last."""
+    out = []
+    for m in raw or []:
+        if not isinstance(m, dict):
+            continue
+        rec = {k: m.get(k) for k in ("order", "who", "with_child", "from_to", "distance",
+                                     "made_by", "outcome", "child_view", "words")}
+        off = _off(rec, {"made_by": MADE_BY, "outcome": OUTCOME, "child_view": CHILD_VIEW})
+        if rec["with_child"] is not None and not isinstance(rec["with_child"], bool):
+            off.append("with_child")
+        if off:
+            rec["_off_vocabulary"] = off
+        out.append(rec)
+    return sorted(out, key=lambda r: r["order"] if isinstance(r.get("order"), int) else 10**6)
+
+
+def main_move(mvs: list):
+    """The earliest move in the family's chronology: the one the rest of the account
+    usually follows from. None when the text shows no move."""
+    return mvs[0] if mvs else None
+
+
+def parse(result: dict) -> dict:
+    ppl = people(result.get("people"))
+    mvs = moves(result.get("moves"))
+    mm = main_move(mvs)
+    return {
+        "focal_child": result.get("focal_child"),
+        "people": ppl,
+        "moved_out": [p["role"] for p in ppl if p["moved_out"]],
+        "moves": mvs,
+        "main_move": ({k: mm.get(k) for k in ("who", "with_child", "made_by", "outcome", "child_view")}
+                      if mm else None),
+        "rationale": result.get("rationale"),
+        "confidence": result.get("confidence"),
+        "_model": result.get("_model"),
+        "_src": ["Dunbar (LOGOS social layers)", "reify round trip 2026-12-04"],
+        "_operator": "family_map_operator.py",
+    }
+
+
+def run(inference: dict) -> dict:
+    text = inference.get("raw_text") or ""
+    if not text.strip():
+        return inference
+    result = call_and_validate(PROMPT.format(text=text), "family_map",
+                               capability="family_map_operator", sensitive=True)
+    inference["family_map"] = parse(result)
+    return inference
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Tag an inference with its family map: circles and moves")
+    parser.add_argument("file", nargs="?", help="inference JSON file")
+    parser.add_argument("--dry-run", action="store_true", help="print result, do not write")
+    args = parser.parse_args()
+
+    path = Path(args.file) if args.file else None
+    inference = read_json(path) if path else attach_text(json.load(sys.stdin))
+    try:
+        tagged = run(inference)
+    except LLMUnavailable as e:
+        print(f"LLM unavailable (quota/auth?): {e}", file=sys.stderr)
+        sys.exit(3)
+
+    if args.dry_run or not path:
+        print(json.dumps(tagged, indent=2, ensure_ascii=False))
+    else:
+        write_json(path, tagged)
+        fm = tagged.get("family_map") or {}
+        mm = fm.get("main_move") or {}
+        print(f"family_map: people={len(fm.get('people', []))} moved_out={fm.get('moved_out')} "
+              f"moves={len(fm.get('moves', []))} main_move={mm.get('who')}/{mm.get('made_by')}/{mm.get('outcome')}")
+
+# llm: claude-opus-5-5 | 2026-12-06 | vivify-operators/family_map_operator.py | created: family circle (before/after, LOGOS layers) and who-moved coordinates, demanded by the reify round trip

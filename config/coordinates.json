@@ -388,6 +388,23 @@
      "unstated"
     ]
    }
+  },
+  "family_map": {
+   "floats": {
+    "confidence": [
+     0.0,
+     1.0
+    ]
+   },
+   "lists": [
+    "people",
+    "moves"
+   ],
+   "free_text": [
+    "focal_child",
+    "rationale"
+   ],
+   "nullable": []
   }
  }
 }

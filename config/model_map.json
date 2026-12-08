@@ -9,5 +9,6 @@
   "logos_operator": "opus",
   "conflict_operator": "opus",
   "web_research": "groq:openai/gpt-oss-120b",
-  "bond_registered": "opus"
+  "bond_registered": "opus",
+  "family_map_operator": "opus"
 }
