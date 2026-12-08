@@ -161,7 +161,10 @@ Assess the six conflict dimensions:
   Note: window=open means the opportunity exists at the structural level. An individual or
   small group that recognizes the window and declines to use it is doing something morally
   significant — a counter-force in the terrain and a potential restoration signal. The model
-  does not predict individual action, only structural availability.
+  does not predict individual action, only structural availability. The same holds when the
+  actor is an institution: a court that refuses a parent's push (a move, a change of
+  residence, cutting contact) has not closed the window the push opened; the window is
+  forming or open and the refusal is read in counter_force.
 
   escalation_phase — Granovetter threshold position:
     none         — no escalation dynamic detected
@@ -173,13 +176,17 @@ Assess the six conflict dimensions:
   coordinate and READ IN REVERSE. First find the FORCE in the text pushing the case
   toward harm: enforcement, prosecution or other lawyers extracting, coercing or
   twisting information (a pressed confession, a prompted identification, a report
-  reshaped to fit). The counter-force is that force running backwards. A party's own
+  reshaped to fit); or, between family members, one person pressing something on
+  another or on a child (a move away, a refusal of contact, a placement, an account of
+  the child's wishes shaped to fit, a child's words turned into consent). The
+  counter-force is that force running backwards. A party's own
   denial, with no such force named, is positioning (behavior), not counter-force. A
   position in the terrain, not a judgment of anyone's character; read only what the
   text shows, never what an actor might do:
     none         — no force in the text, or a force with nothing reversing it
     declining    — an actor placed to apply or carry the force declines it (a witness
-                   who will not take the prompt, an examiner who will not stretch a match)
+                   who will not take the prompt, an examiner who will not stretch a match,
+                   a court that refuses a parent's application to move the child away)
     contesting   — an actor outside the institution that holds the window reverses the
                    force: exposes it, retests, corrects the record
     taken_up     — the institution that holds the window reverses its own force:
@@ -362,3 +369,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-16 | repos/vivify-operators/conflict_operator.py | counter_force records ON WHOM a force falls; only reversals for whoever the window bears on set the value (Sutton 3-4 read a co-defendant's clearance as taken_up)
 # llm: claude-fable-5-2 | 2026-11-16 | repos/vivify-operators/conflict_operator.py | vote_per_dimension replaces failed draws and marks a short vote (shared collect_draws / mark_votes)
 # llm: claude-opus-5-5 | 2026-11-27 | vivify-operators/conflict_operator.py | stdin input: attach_text so raw_text_ref records get their private text
+# llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/conflict_operator.py | family-field cases for force and declining; a refused push keeps the window open (every force example was criminal-legal; a blind three-reader check on 27 family cameos found the operator reading a court refusing a move as window closed, counter none)

@@ -128,6 +128,10 @@ Speak from inside the meaning, not about it.
 
 Rules:
 - Write in first person, direct voice
+- If the inference records who tells the account (a narrator or voice), the first person is
+  that teller and no one else. If it records that the child is heard in their own words,
+  the child speaks as the child; never give the child's words or wishes to a parent, a
+  judge or another adult, and never let an adult narrate what the record gives the child to say
 - Do not mention keywords by name — let them shape the prose, not appear in it
 - Do not reference the pipeline, categories, or JSON
 - The tension block measures UN-TRUTH, not keyword overlap:
@@ -390,3 +394,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-07 | repos/vivify-operators/reify.py | PREAMBLE_RULE added to all three prompts (single, synthesize, voice + domain voice): a 2-4 sentence plain-language opener for a subject expert new to the process, saying what the passage is and how it was made; blocks unchanged; docstring updated
 # llm: claude-opus-5-5 | 2026-10-07 | repos/vivify-operators/reify.py | GROUNDING_RULE added to all three prompts via _shared_rules(): blocks may not invent particulars (descriptions, numbers, names, dates, documents, places, scenes) the record lacks — first live Sutton run invented several that contradicted the case
 # llm: claude-opus-5-5 | 2026-10-30 | repos/vivify-operators/reify.py | read_json(..., missing_ok=True) where a missing file means empty (read_json now raises by default)
+# llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/reify.py | REIFY_PROMPT: first person is the recorded teller; the child's own words stay the child's (round trip lost the child's voice to a parent or judge in 7-9 of 23, Codex-scored)
