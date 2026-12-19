@@ -27,13 +27,19 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
 
-from vivify_core import read_json, write_json
+from vivify_core import read_json, write_json, resolve_model, split_backend
 
-from vivify import vivify
+from vivify import vivify, CLAUDE_ORIGIN_SOURCES
 from right_pass import apply_right_pass
 from categorize import categorize_all
 from promote import promote_all
 from tension_score import score_inference
+
+
+def facts_call_is_sensitive(source, config_dir="config"):
+    """True unless Claude-origin text goes back to the claude backend (vivify's rule)."""
+    backend = split_backend(resolve_model("fact_extraction", config_dir))[0]
+    return not (source in CLAUDE_ORIGIN_SOURCES and backend == "claude")
 
 
 def run(raw_text, source="manual", inferences_dir="inferences", case_id=None):
@@ -45,7 +51,9 @@ def run(raw_text, source="manual", inferences_dir="inferences", case_id=None):
     print(f"[1] vivify      -> {path}")
 
     # Pass 2: right structural keywords + synonym normalization
-    inf = apply_right_pass(inf)
+    # The facts call sends the raw text, so it is sensitive by the same rule as
+    # vivify's keyword call: only Claude-origin text routed back to Claude is exempt.
+    inf = apply_right_pass(inf, sensitive=facts_call_is_sensitive(source))
     write_json(path, inf)
     print(f"[2] right_pass  -> left:{len(inf['left_keywords'])}  right:{len(inf['right_keywords'])}")
 
@@ -117,3 +125,4 @@ if __name__ == "__main__":
 # llm: claude-sonnet-4-6 | 2026-04-17 | repos/vivify-inferences/fabric.py | created — full FABRIC pipeline runner, chains vivify/right_pass/categorize/tension_score
 # llm: claude-fable-5 | 2026-07-13 | repos/vivify-operators/fabric.py | tension print handles unmeasured (None) scalar from baseline-source gate
 # llm: claude-opus-5 | 2026-08-13 | repos/vivify-operators/fabric.py | --case flag threaded to vivify; usage doc for variant tellings
+# llm: claude-opus-5-5 | 2026-12-19 | repos/vivify-operators/fabric.py | privacy gate: pass 2 (right_pass facts call, raw text) now passes sensitive by vivify's rule instead of the default False; restart exception on John's word (finding from the ChatGPT and Claude webfaces)
