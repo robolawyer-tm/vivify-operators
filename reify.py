@@ -112,9 +112,23 @@ GROUNDING_RULE = """- Stay at the level of the record. Do not invent concrete pa
 """
 
 
+# Judgements stay with whoever made them, and nothing is put in anyone's mouth. Voice chain 01
+# (2026-12-20, scored blind by Codex): codes about belief and weight came back as findings ("the
+# court disbelieved her"), and nearly every rebuild added a quotation, interview, report or decision
+# the record lacks. John approved this rule the same day.
+JUDGEMENT_RULE = """- When the record says how someone's word or conduct was judged (believed, doubted,
+  given weight, set aside, influenced, alienated, strategic), say who judged it and that
+  the record says so ("the court set his wish aside as possibly strategic"); never state
+  it as a fact about the person, and never add a judgement the record does not contain.
+  Where the record does not say how a word was received, say that it does not say.
+- Never invent a quotation, an interview, a hearing, testimony, a report, a file or a
+  decision. Quote only words the record gives as words; otherwise say what was said in kind.
+"""
+
+
 def _shared_rules(what):
-    """The grounding rule plus a preamble rule naming what the passage reconstructs."""
-    return GROUNDING_RULE + PREAMBLE_RULE.format(what=what)
+    """The grounding and judgement rules plus a preamble rule naming what the passage reconstructs."""
+    return GROUNDING_RULE + JUDGEMENT_RULE + PREAMBLE_RULE.format(what=what)
 
 REIFY_PROMPT = """You are the inverse pass of a vivify pipeline.
 
@@ -395,3 +409,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-07 | repos/vivify-operators/reify.py | GROUNDING_RULE added to all three prompts via _shared_rules(): blocks may not invent particulars (descriptions, numbers, names, dates, documents, places, scenes) the record lacks — first live Sutton run invented several that contradicted the case
 # llm: claude-opus-5-5 | 2026-10-30 | repos/vivify-operators/reify.py | read_json(..., missing_ok=True) where a missing file means empty (read_json now raises by default)
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/reify.py | REIFY_PROMPT: first person is the recorded teller; the child's own words stay the child's (round trip lost the child's voice to a parent or judge in 7-9 of 23, Codex-scored)
+# llm: claude-opus-5-5 | 2026-12-20 | repos/vivify-operators/reify.py | JUDGEMENT_RULE added to all reify passes via _shared_rules(): judgements stay with whoever made them (said as what the record shows), and no invented quotations, interviews, hearings, testimony, reports, files or decisions; from voice chain 01, on John's word
