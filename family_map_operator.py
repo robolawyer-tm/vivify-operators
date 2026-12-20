@@ -29,6 +29,12 @@ child's residence.
 - made_by for a proposed move is who proposed it; the institution's answer is outcome (Codex
   map check fm_002 split 75% on exactly this)
 - Roles only, never names (the source's anonymisation holds)
+- Each person gets an id derived in code from the role (never asked of the model), unique within
+  the account and stable for the same roles, so the LOGOS field and a blind reader's map can name
+  the same people (logos_field.py); focal_id is the focal child's id when the role matches
+- exit_reason for anyone gone at the end: died, cut_off, removed_for_safety, unstated. Restoration
+  is possible after cut_off, not after a death, and is not the aim after removal for safety; the
+  prize needs the difference (dimension design draft, 2026-12-12; values agreed by John 2026-12-20)
 - One draw (call_and_validate): the lists do not vote by mode; voting is deferred until a
   measure for list agreement exists. Out-of-set values are kept and named in
   _off_vocabulary (record, don't forbid)
@@ -37,6 +43,7 @@ _src: reify round trip on 23 depth cameos (2026-12-04); SIN'98 S1-S3 (2026-12-03
 """
 
 import sys
+import re
 import json
 import argparse
 from pathlib import Path
@@ -49,6 +56,7 @@ MADE_BY = ("institution", "members", "one_member", "others")
 OUTCOME = ("allowed", "refused", "reversed", "pending", "not_before_institution", "unstated")
 CHILD_VIEW = ("wanted", "opposed", "mixed", "unstated")
 CHILD_HEARD = ("direct", "reported", "none")
+EXIT_REASON = ("died", "cut_off", "removed_for_safety", "unstated")
 
 PROMPT = """You are drawing the family map of one account: who is in the child's life, how close,
 and who moved.
@@ -70,6 +78,11 @@ before the events the text is about and at its end:
   unstated        — the text does not show it
 Put each person where the text shows them, whatever their kin role: a grandparent who
 raises the child is intimate; a parent with no contact is gone.
+For each person whose circle at the end is gone, say why, as the text shows it:
+  died                — the person has died
+  cut_off             — the person is alive, but contact ended or was stopped
+  removed_for_safety  — the person was kept away to protect the child
+  unstated            — the text does not say why
 
 moves — every move of home in the text, in the order it happened in the family's life:
   order       — 1, 2, 3 ... in the family's own chronology
@@ -104,7 +117,9 @@ Text:
 Return ONLY valid JSON:
 {{
   "focal_child": "<role, e.g. 'daughter aged 13'>",
-  "people": [{{"role": "<role>", "before": "<circle>", "after": "<circle>", "words": "<short quote>"}}],
+  "people": [{{"role": "<role>", "before": "<circle>", "after": "<circle>",
+              "exit_reason": "<died|cut_off|removed_for_safety|unstated, only when after is gone>",
+              "words": "<short quote>"}}],
   "moves": [{{"order": <n>, "who": "<role(s)>", "with_child": <true|false>, "from_to": "<words>",
              "distance": "<words>", "made_by": "<one_member|members|institution|others>",
              "outcome": "<allowed|refused|reversed|pending|not_before_institution|unstated>",
@@ -121,16 +136,65 @@ def _off(rec, enums):
     return [k for k, allowed in enums.items() if rec.get(k) is not None and rec[k] not in allowed]
 
 
+def person_id(role, taken: set) -> str:
+    """A stable id from the role: lower case, words joined by '_', starting with a letter;
+    a repeat of the same role gets _2, _3 ... Derived in code, never asked of the model."""
+    base = re.sub(r"[^a-z0-9]+", "_", str(role or "").lower()).strip("_") or "person"
+    if not base[0].isalpha():
+        base = "p_" + base
+    pid, n = base, 1
+    while pid in taken:
+        n += 1
+        pid = f"{base}_{n}"
+    taken.add(pid)
+    return pid
+
+
+def focal_person(ppl: list):
+    """The id of the person the map marks as the focal child: the draws label that role
+    "focal child (daughter aged 13)" or "older son (focal child)". None when there is none."""
+    for p in ppl:
+        if re.search(r"focal child", str(p.get("role") or ""), re.IGNORECASE):
+            return p.get("id")
+    return None
+
+
+def match_role(text, ppl: list):
+    """The id of the person a free-text mention names: an exact role first; then the focal
+    child for any mention of "focal child"; then the longest role the text contains; then the
+    one role that contains the text. None when nothing matches or the match is ambiguous."""
+    t = str(text or "").strip().lower()
+    if not t:
+        return None
+    for p in ppl:
+        if str(p.get("role") or "").strip().lower() == t:
+            return p.get("id")
+    if "focal child" in t and focal_person(ppl):
+        return focal_person(ppl)
+    hits = [p for p in ppl if p.get("role") and str(p["role"]).strip().lower() in t]
+    if hits:
+        return max(hits, key=lambda p: len(p["role"])).get("id")
+    within = [p for p in ppl if t in str(p.get("role") or "").lower()]
+    return within[0].get("id") if len(within) == 1 else None
+
+
 def people(raw: list) -> list:
-    """Person records: role, circle before and after, words; moved_out marks a person whose
-    circle got further from the child (the loss the goal is about), never someone present by office."""
+    """Person records: id, role, circle before and after, exit reason when gone, words;
+    moved_out marks a person whose circle got further from the child (the loss the goal is
+    about), never someone present by office."""
     rank = {c: i for i, c in enumerate(("intimate", "sympathy_group", "village", "institution", "gone"))}
-    out = []
+    out, taken = [], set()
     for p in raw or []:
         if not isinstance(p, dict):
             continue
-        rec = {k: p.get(k) for k in ("role", "before", "after", "words")}
-        off = _off(rec, {"before": CIRCLES, "after": CIRCLES})
+        rec = {"id": person_id(p.get("role"), taken)}
+        rec.update({k: p.get(k) for k in ("role", "before", "after", "words")})
+        if p.get("exit_reason") is not None or rec["after"] == "gone":
+            rec["exit_reason"] = p.get("exit_reason")
+            if rec["after"] == "gone" and rec["exit_reason"] is None:
+                rec["exit_reason"] = "unstated"      # the draw gave no reason: recorded as such
+                rec["_exit_reason_defaulted"] = True
+        off = _off(rec, {"before": CIRCLES, "after": CIRCLES, "exit_reason": EXIT_REASON})
         if off:
             rec["_off_vocabulary"] = off
         b, a = rank.get(rec["before"]), rank.get(rec["after"])
@@ -182,8 +246,10 @@ def parse(result: dict) -> dict:
     mm = main_move(mvs)
     return {
         "focal_child": result.get("focal_child"),
+        "focal_id": match_role(result.get("focal_child"), ppl) or focal_person(ppl),
         "people": ppl,
         "moved_out": [p["role"] for p in ppl if p["moved_out"]],
+        "moved_out_ids": [p["id"] for p in ppl if p["moved_out"]],
         "moves": mvs,
         "main_move": ({k: mm.get(k) for k in ("who", "with_child", "made_by", "outcome", "child_view")}
                       if mm else None),
@@ -232,3 +298,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-12-06 | vivify-operators/family_map_operator.py | created: family circle (before/after, LOGOS layers) and who-moved coordinates, demanded by the reify round trip
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | moved_out excludes people present by office before or after (Codex check fm_002)
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | voice block (narrator, child_heard, child_words); made_by for a proposed move = proposer; postings = others
+# llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/family_map_operator.py | phase 1 of the LOGOS field (restart exception, John 2026-12-20): person ids derived in code from roles, focal_id, moved_out_ids, exit_reason for anyone gone (died, cut_off, removed_for_safety, unstated)
