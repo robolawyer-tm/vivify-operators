@@ -15,8 +15,16 @@
     "voice": {
       "type": "object",
       "properties": {
+        "narrator": {
+          "type": "string",
+          "maxLength": 600
+        },
         "child_heard": {
           "$ref": "#/$defs/family_map.child_heard"
+        },
+        "child_words": {
+          "type": "string",
+          "maxLength": 600
         },
         "emergent": {
           "$ref": "#/$defs/emergent"
@@ -393,6 +401,15 @@
         "via": {
           "$ref": "#/$defs/bond_via.via"
         },
+        "tie_effects": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/bond_tie.effect"
+          }
+        },
         "words": {
           "type": "string",
           "maxLength": 600
@@ -477,8 +494,25 @@
           "type": "integer",
           "minimum": 1
         },
-        "who": {
-          "$ref": "#/$defs/id"
+        "movers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "named": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "who_words": {
+          "type": "string",
+          "maxLength": 600
         },
         "with_child": {
           "type": "boolean"
@@ -510,10 +544,21 @@
       },
       "required": [
         "order",
-        "who",
         "made_by"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "movers"
+          ]
+        },
+        {
+          "required": [
+            "named"
+          ]
+        }
+      ]
     },
     "person": {
       "type": "object",

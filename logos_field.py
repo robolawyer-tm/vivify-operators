@@ -7,9 +7,13 @@ or pair it is about (schemas: config/logos_field*.schema.json, built by build_lo
 Phase 1 assembles what the operators already read, with no new model call:
 
 - people, focal child and voice from the family map (ids are derived there, in code)
-- moves from the family map; who moved is matched to a person id by role
-- bonds and their events from the bond reading; each bond's free-text "between" is matched to
-  two person ids by role; hazard goes on the main bond
+- the voice block whole: who tells the account, how the child is heard, and the child's own words
+- moves from the family map: movers by id where the reading named them from its own list; for an
+  older reading, only the people its free-text "who" names (whole words), never a guessed mover
+- bonds and their events from the bond reading; each bond's free-text "between" must name exactly
+  two people (whole words); hazard goes on the main bond; each event keeps its effect per bond
+- markers the operator set (an exit reason filled in as unstated, a value outside its list) stay
+  on the person, in its emergent slot
 - anything that cannot be matched is kept, by key, in the field's "emergent" slot, never dropped
   (record, don't forbid)
 
@@ -29,14 +33,15 @@ import json
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
-from family_map_operator import match_role, person_id, focal_person
+from family_map_operator import match_role, match_people, person_id, focal_person
 
 ROOT = Path(__file__).resolve().parent
 SCHEMA_NOW = ROOT / "config" / "logos_field_now.schema.json"
 SCHEMA_FULL = ROOT / "config" / "logos_field.schema.json"
 
 PERSON_KEYS = ("id", "role", "before", "after", "exit_reason", "words")
-MOVE_KEYS = ("order", "who", "with_child", "from_to", "distance", "made_by", "outcome", "child_view", "words")
+MOVE_KEYS = ("order", "with_child", "from_to", "distance", "made_by", "outcome", "child_view", "words")
+VOICE_KEYS = ("narrator", "child_heard", "child_words")
 EVENT_KEYS = ("order", "bonds", "what", "made_by", "reported_by", "effect", "registered", "via", "words")
 
 
@@ -47,12 +52,7 @@ def _keep(rec: dict, keys) -> dict:
 def pair_ids(between, ppl: list):
     """The two person ids a bond's free-text 'between' names, or None when it does not name
     exactly two people ('father and son aged 9', 'mother, child')."""
-    parts = [p for p in re.split(r"\s+and\s+|,|&|/", str(between or "")) if p.strip()]
-    found = []
-    for part in parts:
-        pid = match_role(part, ppl)
-        if pid and pid not in found:
-            found.append(pid)
+    found = match_people(between, ppl)
     return found if len(found) == 2 else None
 
 
@@ -74,23 +74,44 @@ def assemble(inference: dict) -> dict:
             if p.get("after") == "gone" and "exit_reason" not in p:
                 p["exit_reason"] = "unstated"
         emergent["exit_reasons_not_asked"] = True
-    focal = fmap.get("focal_id") or match_role(fmap.get("focal_child"), ppl) or focal_person(ppl)
+    focal = fmap.get("focal_id") or focal_person(ppl) or match_role(fmap.get("focal_child"), ppl)
 
     if focal:
         field["focal"] = focal
     elif fmap.get("focal_child"):
         emergent["focal_unmatched"] = fmap["focal_child"]
-    ch = (fmap.get("voice") or {}).get("child_heard")
-    if ch is not None:
-        field["voice"] = {"child_heard": ch}
-    field["people"] = [_keep(p, PERSON_KEYS) for p in ppl]
+    voice = _keep(fmap.get("voice") or {}, VOICE_KEYS)
+    if str(voice.get("child_words", "")).strip().lower() in ("", "none"):
+        voice.pop("child_words", None)
+    if voice:
+        field["voice"] = voice
+    field["people"] = []
+    for p in ppl:
+        rec = _keep(p, PERSON_KEYS)
+        marks = {}
+        if p.get("_exit_reason_defaulted"):
+            marks["exit_reason_defaulted"] = True
+        if p.get("_off_vocabulary"):
+            marks["off_vocabulary"] = list(p["_off_vocabulary"])
+        if marks:
+            rec["emergent"] = marks
+        field["people"].append(rec)
 
     moves, loose_moves = [], []
     for m in fmap.get("moves") or []:
         rec = _keep(m, MOVE_KEYS)
-        who = match_role(m.get("who"), ppl)
-        if who and isinstance(rec.get("order"), int) and rec.get("made_by"):
-            rec["who"] = who
+        if m.get("who"):
+            rec["who_words"] = m["who"]
+        if m.get("mover_ids"):
+            rec["movers"] = list(m["mover_ids"])          # named by the reading from its own list
+        else:
+            named = match_people(m.get("who"), ppl)       # an older reading: who is named, not who moved
+            if named:
+                rec["named"] = named
+        loose = {k[1:]: list(m[k]) for k in ("_unmatched_movers", "_ambiguous_movers") if m.get(k)}
+        if loose:
+            rec["emergent"] = loose
+        if (rec.get("movers") or rec.get("named")) and isinstance(rec.get("order"), int) and rec.get("made_by"):
             moves.append(rec)
         else:
             loose_moves.append(m)
@@ -121,6 +142,9 @@ def assemble(inference: dict) -> dict:
     for e in bond.get("events") or []:
         rec = _keep(e, EVENT_KEYS)
         rec["bonds"] = [i for i in (e.get("bonds") or []) if i in kept]
+        ties = {b: v for b, v in (e.get("tie_effects") or {}).items() if b in kept and v is not None}
+        if ties:
+            rec["tie_effects"] = ties
         if rec["bonds"] and isinstance(rec.get("order"), int) and rec.get("what") and rec.get("made_by") and rec.get("effect"):
             events.append(rec)
         else:
@@ -147,7 +171,8 @@ def ref_errors(field: dict) -> list:
 
     need("person", field.get("focal"), "focal", people)
     for m in field.get("ground", {}).get("moves", []):
-        need("person", m.get("who"), f"move {m.get('order')}", people)
+        for pid in m.get("movers", []) + m.get("named", []):
+            need("person", pid, f"move {m.get('order')}", people)
     for b in field.get("bonds", []):
         for pid in b.get("between", []):
             need("person", pid, f"bond {b.get('id')} between", people)
@@ -157,7 +182,7 @@ def ref_errors(field: dict) -> list:
             need("person", c.get("from"), f"bond {b.get('id')} care from", people)
             need("person", c.get("to"), f"bond {b.get('id')} care to", people)
     for e in field.get("events", []):
-        for bid in e.get("bonds", []):
+        for bid in list(e.get("bonds", [])) + list((e.get("tie_effects") or {}).keys()):
             need("bond", bid, f"event {e.get('order')}", bonds)
     for a in field.get("acts", []):
         for pid in a.get("held_by", []):
@@ -216,3 +241,4 @@ if __name__ == "__main__":
     sys.exit(1 if failed else 0)
 
 # llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/logos_field.py | created (phase 1 of the LOGOS field, restart exception on John's word): assemble a field file from the family map and bond reading, ids matched by role, unmatched kept in the emergent slot; reference and schema checks
+# llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/logos_field.py | after Codex's review (John: yes): voice kept whole (narrator, child's words), movers by id or named people (never guessed), whole-word pairs, per-bond tie effects, operator markers kept in each person's emergent slot

@@ -30,8 +30,13 @@ child's residence.
   map check fm_002 split 75% on exactly this)
 - Roles only, never names (the source's anonymisation holds)
 - Each person gets an id derived in code from the role (never asked of the model), unique within
-  the account and stable for the same roles, so the LOGOS field and a blind reader's map can name
-  the same people (logos_field.py); focal_id is the focal child's id when the role matches
+  one reading; the same role words give the same id, but a rerun can word a role differently, so
+  ids do not link people across runs or readers (about 18% of people changed wording between two
+  runs, 2026-12-20); focal_id is the person the map labels "focal child"
+- movers: each move names its movers exactly as the people list writes them, so the LOGOS field
+  never has to guess who moved from free text (Codex review, 2026-12-20: "mother with the focal
+  child" had been read as the child moving); a parent moving with the child is the mover and
+  with_child is true; match_people() reads older free-text moves by whole words only
 - exit_reason for anyone gone at the end: died, cut_off, removed_for_safety, unstated. Restoration
   is possible after cut_off, not after a death, and is not the aim after removal for safety; the
   prize needs the difference (dimension design draft, 2026-12-12; values agreed by John 2026-12-20)
@@ -86,7 +91,9 @@ For each person whose circle at the end is gone, say why, as the text shows it:
 
 moves — every move of home in the text, in the order it happened in the family's life:
   order       — 1, 2, 3 ... in the family's own chronology
-  who         — the role(s) who moved
+  movers      — the people who moved, each written EXACTLY as their role appears in your people
+                list; a parent moving with the focal child is listed, with with_child true; the
+                focal child moving alone or to someone else's home lists the focal child
   with_child  — true if the focal child moved with them, false if not
   from_to     — where from and to, in the text's own words, or "unstated"
   distance    — the distance or travel time as the text gives it, or "unstated"
@@ -120,7 +127,7 @@ Return ONLY valid JSON:
   "people": [{{"role": "<role>", "before": "<circle>", "after": "<circle>",
               "exit_reason": "<died|cut_off|removed_for_safety|unstated, only when after is gone>",
               "words": "<short quote>"}}],
-  "moves": [{{"order": <n>, "who": "<role(s)>", "with_child": <true|false>, "from_to": "<words>",
+  "moves": [{{"order": <n>, "movers": ["<role exactly as in people>"], "with_child": <true|false>, "from_to": "<words>",
              "distance": "<words>", "made_by": "<one_member|members|institution|others>",
              "outcome": "<allowed|refused|reversed|pending|not_before_institution|unstated>",
              "child_view": "<wanted|opposed|mixed|unstated>", "words": "<quote>"}}],
@@ -159,23 +166,69 @@ def focal_person(ppl: list):
     return None
 
 
+def _norm(text) -> str:
+    return re.sub(r"\s+", " ", str(text or "").strip().lower()).replace("\u2019", "'")
+
+
+def _aliases(role) -> set:
+    """A role and its core without parentheses: 'grandfather (adoptive father)' -> also 'grandfather'."""
+    r = _norm(role)
+    core = re.sub(r"\s*\([^)]*\)\s*", " ", r).strip()
+    return {a for a in (r, core) if a}
+
+
+def match_people(text, ppl: list) -> list:
+    """Every person a free-text mention names, in the order they appear.
+
+    Whole words only ('grandfather' never matches 'father'); the longest name is taken first and
+    each stretch of text names one person ('father's new partner' is not also 'father'); a name
+    followed by "'s" is someone else's relation, not the person ('the paternal grandmother's home'
+    is a place, 'the mother's father' is not the mother); "focal child" names the focal child.
+    Nothing is guessed: a mention that names no listed role gives an empty list, and words two
+    people share name neither of them."""
+    t = " " + _norm(text) + " "
+    if not t.strip():
+        return []
+    owners = {}
+    for p in ppl:
+        for a in _aliases(p.get("role")):
+            owners.setdefault(a, set()).add(p.get("id"))
+    # words shared by two people name neither: the mention is ambiguous and is not resolved
+    cands = [(a, next(iter(ids))) for a, ids in owners.items() if len(ids) == 1]
+    fp = focal_person(ppl)
+    if fp:
+        cands += [("focal child", fp), ("focal children", fp)]
+    cands.sort(key=lambda c: -len(c[0]))
+    taken, hits = [], []
+    for alias, pid in cands:
+        pat = r"(?<![a-z0-9'])" + re.escape(alias) + r"(?!'s\b)(?![a-z0-9])"
+        for m in re.finditer(pat, t):
+            a, b = m.span()
+            if any(s0 < b and a < e0 for s0, e0 in taken):
+                continue
+            if re.search(r"'s\s+$", t[:a]):          # 'the mother's father': a relation of someone else
+                continue
+            taken.append((a, b))
+            hits.append((a, pid))
+    out = []
+    for _, pid in sorted(hits):
+        if pid not in out:
+            out.append(pid)
+    return out
+
+
 def match_role(text, ppl: list):
-    """The id of the person a free-text mention names: an exact role first; then the focal
-    child for any mention of "focal child"; then the longest role the text contains; then the
-    one role that contains the text. None when nothing matches or the match is ambiguous."""
-    t = str(text or "").strip().lower()
+    """The one person a mention names: an exact role, or the single person match_people finds.
+    None when the mention names nobody, or more than one person (an ambiguity is never resolved
+    by guessing)."""
+    t = _norm(text)
     if not t:
         return None
     for p in ppl:
-        if str(p.get("role") or "").strip().lower() == t:
+        if _norm(p.get("role")) == t:
             return p.get("id")
-    if "focal child" in t and focal_person(ppl):
-        return focal_person(ppl)
-    hits = [p for p in ppl if p.get("role") and str(p["role"]).strip().lower() in t]
-    if hits:
-        return max(hits, key=lambda p: len(p["role"])).get("id")
-    within = [p for p in ppl if t in str(p.get("role") or "").lower()]
-    return within[0].get("id") if len(within) == 1 else None
+    named = match_people(text, ppl)
+    return named[0] if len(named) == 1 else None
 
 
 def people(raw: list) -> list:
@@ -214,6 +267,10 @@ def moves(raw: list) -> list:
             continue
         rec = {k: m.get(k) for k in ("order", "who", "with_child", "from_to", "distance",
                                      "made_by", "outcome", "child_view", "words")}
+        if isinstance(m.get("movers"), list):
+            rec["movers"] = [str(x) for x in m["movers"] if x]
+            if not rec["who"]:
+                rec["who"] = ", ".join(rec["movers"])      # older readers of the map use who
         off = _off(rec, {"made_by": MADE_BY, "outcome": OUTCOME, "child_view": CHILD_VIEW})
         if rec["with_child"] is not None and not isinstance(rec["with_child"], bool):
             off.append("with_child")
@@ -240,13 +297,41 @@ def voice(raw) -> dict | None:
     return rec
 
 
+def mover_ids(mvs: list, ppl: list) -> None:
+    """Give each move the ids of its movers, by the exact role the reading wrote; a mover that
+    names no listed person is kept in _unmatched_movers, never guessed."""
+    by_role = {}
+    for p in ppl:
+        by_role.setdefault(_norm(p.get("role")), []).append(p.get("id"))
+    for m in mvs:
+        if "movers" not in m:
+            continue
+        ids, loose, twice = [], [], []
+        for r in m["movers"]:
+            found = by_role.get(_norm(r), [])
+            if not found and _norm(r) in ("focal child", "the focal child") and focal_person(ppl):
+                found = [focal_person(ppl)]
+            if len(found) == 1:
+                ids.append(found[0])
+            elif found:
+                twice.append(r)                     # two people share these role words: not chosen
+            else:
+                loose.append(r)
+        m["mover_ids"] = list(dict.fromkeys(ids))
+        if loose:
+            m["_unmatched_movers"] = loose
+        if twice:
+            m["_ambiguous_movers"] = twice
+
+
 def parse(result: dict) -> dict:
     ppl = people(result.get("people"))
     mvs = moves(result.get("moves"))
+    mover_ids(mvs, ppl)
     mm = main_move(mvs)
     return {
         "focal_child": result.get("focal_child"),
-        "focal_id": match_role(result.get("focal_child"), ppl) or focal_person(ppl),
+        "focal_id": focal_person(ppl) or match_role(result.get("focal_child"), ppl),
         "people": ppl,
         "moved_out": [p["role"] for p in ppl if p["moved_out"]],
         "moved_out_ids": [p["id"] for p in ppl if p["moved_out"]],
@@ -299,3 +384,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | moved_out excludes people present by office before or after (Codex check fm_002)
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/family_map_operator.py | voice block (narrator, child_heard, child_words); made_by for a proposed move = proposer; postings = others
 # llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/family_map_operator.py | phase 1 of the LOGOS field (restart exception, John 2026-12-20): person ids derived in code from roles, focal_id, moved_out_ids, exit_reason for anyone gone (died, cut_off, removed_for_safety, unstated)
+# llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/family_map_operator.py | phase 1 finished after Codex's review (John: yes): moves name movers exactly as listed (prompt), mover_ids by exact role; match_people whole-word, longest-first, possessive-aware, no guessing; match_role single or None; focal by label first; ids documented as not stable across runs

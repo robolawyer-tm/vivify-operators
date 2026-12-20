@@ -123,10 +123,13 @@ def build(spec, now=False):
     defs["id"] = {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"}
     defs["emergent"] = EMERGENT
 
-    # ground: every move of home; who moved is a person id
-    defs["move"] = obj({
+    # ground: every move of home; movers are named by the reading from its own people list; an
+    # older reading gives only the people its words name (named), never a guessed mover
+    move = obj({
         "order": {"type": "integer", "minimum": 1},
-        "who": ref("id"),
+        "movers": ids(min_items=1),
+        "named": ids(min_items=1),
+        "who_words": text,
         "with_child": {"type": "boolean"},
         "from_to": text,
         "distance": text,
@@ -134,7 +137,9 @@ def build(spec, now=False):
         "outcome": ref("family_map.outcome"),
         "child_view": ref("family_map.child_view"),
         "words": text,
-    }, required=("order", "who", "made_by"))
+    }, required=("order", "made_by"))
+    move["anyOf"] = [{"required": ["movers"]}, {"required": ["named"]}]
+    defs["move"] = move
 
     # kin: people by id and role, in circles before and after; a gone person has an exit reason
     person_props = {
@@ -180,6 +185,8 @@ def build(spec, now=False):
         "effect": ref("bond_event.effect"),
         "registered": ref("bond_registered.registered"),
         "via": ref("bond_via.via"),
+        "tie_effects": {"type": "object", "propertyNames": {"pattern": "^[A-Za-z][A-Za-z0-9_-]*$"},
+                        "additionalProperties": ref("bond_tie.effect")},
         "words": text,
     }, required=("order", "bonds", "what", "made_by", "effect"))
 
@@ -239,7 +246,8 @@ def build(spec, now=False):
         "required": ["focal", "people"],
         "properties": {
             "focal": ref("id"),
-            "voice": obj({"child_heard": ref("family_map.child_heard")}),
+            "voice": obj({"narrator": text, "child_heard": ref("family_map.child_heard"),
+                          "child_words": text}),
             "ground": obj({"moves": {"type": "array", "items": ref("move")}}),
             "people": {"type": "array", "items": ref("person"), "minItems": 1},
             "bonds": {"type": "array", "items": ref("bond")},
@@ -276,3 +284,4 @@ if __name__ == "__main__":
         print(f"wrote {path.relative_to(ROOT)}")
 
 # llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/build_logos_field.py | created (phase 1 of the LOGOS field, restart exception on John's word): schemas generated from coordinates.json and the operators' constants, proposed vocabularies marked, family-court-now filter, emergent slot; from ChatGPT's build_logos_schema.py (2026-12-11)
+# llm: claude-opus-5-5 | 2026-12-20 | vivify-operators/build_logos_field.py | after Codex's review (John: yes): moves carry movers or named people plus the words; events carry per-bond tie effects; voice keeps narrator and the child's words
