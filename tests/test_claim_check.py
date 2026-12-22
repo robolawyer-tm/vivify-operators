@@ -46,7 +46,7 @@ def check(label, condition, detail=""):
 
 def stub(verdict, evidence, reason="stubbed"):
     """Replace the single LLM call with a fixed answer."""
-    def _adj(topic, claim, baseline, model):
+    def _adj(topic, claim, baseline, model, sensitive=True):
         return {"verdict": verdict, "evidence": evidence, "reason": reason}
     return _adj
 
@@ -147,3 +147,4 @@ if failures:
 print("All claim_check guard checks passed.")
 
 # llm: claude-opus-5 | 2026-09-16 | repos/vivify-operators/tests/test_claim_check.py | created — exercises the grounding guard, glyph normalisation, and loud-emptiness behaviours that a passing run cannot demonstrate
+# llm: claude-opus-5-5 | 2026-12-22 | vivify-operators/tests/test_claim_check.py | stub accepts the new sensitive argument

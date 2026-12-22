@@ -66,8 +66,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent / "lib"))
 from vivify_core import (LLMUnavailable, extract_json, llm_call_model,
-                         modal_choice, read_json, resolve_model, write_json,
-                         _vote_count)
+                         modal_choice, read_json, resolve_model, split_backend,
+                         write_json, _vote_count)
+from vivify import CLAUDE_ORIGIN_SOURCES
 
 VERDICTS = ("holds", "contradicted", "unverifiable")
 BASELINE_CHAR_CAP = 200_000
@@ -142,12 +143,21 @@ def load_baseline(paths):
     return text, manifest, truncated
 
 
-def adjudicate_once(topic, claim, baseline, model):
+def claim_call_is_sensitive(source, model):
+    """True unless Claude-origin text goes back to the claude backend (vivify's rule).
+
+    The prompt carries a quote from the account's own text, so the call goes
+    through the privacy gate like every other call that sends an account's words.
+    """
+    return not (source in CLAUDE_ORIGIN_SOURCES and split_backend(model)[0] == "claude")
+
+
+def adjudicate_once(topic, claim, baseline, model, sensitive=True):
     """One draw. Returns a verdict dict, always with all three keys."""
     prompt = PROMPT.format(topic=topic, value=claim.get("value"),
                            unit=claim.get("unit"), quote=claim.get("quote", ""),
                            baseline=baseline)
-    raw = llm_call_model(prompt, model, None, False)
+    raw = llm_call_model(prompt, model, None, sensitive)
     data = extract_json(raw)
     verdict = str(data.get("verdict", "")).strip().lower()
     if verdict not in VERDICTS:
@@ -157,12 +167,12 @@ def adjudicate_once(topic, claim, baseline, model):
             "reason": str(data.get("reason") or "")[:200]}
 
 
-def check_claim(topic, claim, baseline, baseline_norm, model, votes):
+def check_claim(topic, claim, baseline, baseline_norm, model, votes, sensitive=True):
     """Adjudicate one claim across `votes` draws, with the grounding guard."""
     draws, ungrounded = [], 0
     for _ in range(votes):
         try:
-            d = adjudicate_once(topic, claim, baseline, model)
+            d = adjudicate_once(topic, claim, baseline, model, sensitive)
         except (json.JSONDecodeError, ValueError):
             d = {"verdict": "unverifiable", "evidence": "",
                  "reason": "malformed adjudicator response"}
@@ -198,6 +208,7 @@ def run(inference_path, baseline_paths, votes=None):
     baseline, manifest, truncated = load_baseline(baseline_paths)
     votes = votes or _vote_count()
     model = resolve_model("fact_extraction")
+    sensitive = claim_call_is_sensitive(inf.get("source"), model)
 
     # Loud about emptiness. A zero here is a broken run, not a clean result.
     if not facts:
@@ -211,7 +222,7 @@ def run(inference_path, baseline_paths, votes=None):
     for i, (topic, claim) in enumerate(sorted(facts.items()), 1):
         print(f"  [{i}/{len(facts)}] {topic}", file=sys.stderr)
         results[topic] = check_claim(topic, claim, baseline, baseline_norm,
-                                     model, votes)
+                                     model, votes, sensitive)
 
     tally = {v: sum(1 for r in results.values() if r["verdict"] == v) for v in VERDICTS}
     return {
@@ -221,6 +232,7 @@ def run(inference_path, baseline_paths, votes=None):
         "baseline": manifest,
         "baseline_truncated": truncated,
         "_model": model,
+        "_sensitive": sensitive,
         "_operator": "claim_check.py",
         "_votes_per_claim": votes,
         "claims_checked": len(results),
@@ -287,3 +299,4 @@ if __name__ == "__main__":
 
 # llm: claude-opus-5 | 2026-09-16 | repos/vivify-operators/claim_check.py | created — adjudicates right_pass claims against a NAMED external baseline, the comparison no existing channel makes; report-only, never writes the store, never feeds confirmed tension
 # llm: claude-opus-5 | 2026-09-16 | repos/vivify-operators/claim_check.py | enforce the verdict enum in check_claim, not only in adjudicate_once — the guard sat one layer below the function that decides the reported verdict
+# llm: claude-opus-5-5 | 2026-12-22 | vivify-operators/claim_check.py | the adjudication call goes through the privacy gate (vivify's rule: only Claude-origin text to claude is exempt); was hard-coded sensitive=False; restart exception on John's word, found by the Gemini (AI Studio) audit
