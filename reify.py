@@ -230,7 +230,16 @@ def _tension_for_prompt(inference):
     return {"predicted": legacy} if legacy is not None else None
 
 
-def call_api(prompt, dry_run=False):
+PRIVATE_PARTS = {"private", "private_field"}   # folders that hold unpublished material
+PRIVATE_DOMAINS = {"private"}                   # as build_index.py: never published
+
+
+def path_is_private(path):
+    """True if the path lies under a folder that holds unpublished material."""
+    return any(part in PRIVATE_PARTS for part in Path(path).resolve().parts)
+
+
+def call_api(prompt, dry_run=False, sensitive=False):
     if dry_run:
         print("[dry-run] prompt:\n")
         print(prompt)
@@ -239,12 +248,13 @@ def call_api(prompt, dry_run=False):
     # privacy gate entirely — reify was the last caller still on that path after
     # vivify.py was migrated off it. llm_call resolves the same capability, dispatches
     # through the claude CLI, enforces the gate, and strips markdown fences.
-    # sensitive=False keeps the existing behaviour: these domain voices become the
-    # public descriptions in discovery.jsonld, so they are published material already.
-    return llm_call(prompt, capability="prose_reconstruction", sensitive=False)
+    # Published material (the domain voices that become discovery.jsonld's public
+    # descriptions) goes with sensitive=False, as before. Material from a private
+    # folder or domain is sensitive, so it goes through the privacy gate.
+    return llm_call(prompt, capability="prose_reconstruction", sensitive=sensitive)
 
 
-def reify_single(inference, dry_run=False):
+def reify_single(inference, dry_run=False, sensitive=False):
     """Reconstruct prose from a single inference's structure."""
     payload = {
         "left_keywords": inference.get("left_keywords", []),
@@ -254,10 +264,10 @@ def reify_single(inference, dry_run=False):
     }
     prompt = (REIFY_PROMPT.replace("{preamble}", _shared_rules("one thought"))
               + json.dumps(payload, indent=2))
-    return call_api(prompt, dry_run=dry_run)
+    return call_api(prompt, dry_run=dry_run, sensitive=sensitive)
 
 
-def reify_synthesize(inf_a, inf_b, dry_run=False):
+def reify_synthesize(inf_a, inf_b, dry_run=False, sensitive=False):
     """Generate text holding two inferences simultaneously."""
     def slim(inf):
         return {
@@ -270,7 +280,7 @@ def reify_synthesize(inf_a, inf_b, dry_run=False):
         inf_a=json.dumps(slim(inf_a), indent=2),
         inf_b=json.dumps(slim(inf_b), indent=2)
     )
-    return call_api(prompt, dry_run=dry_run)
+    return call_api(prompt, dry_run=dry_run, sensitive=sensitive)
 
 
 def reify_voice(category, inferences_dir="inferences", dry_run=False):
@@ -299,7 +309,9 @@ def reify_voice(category, inferences_dir="inferences", dry_run=False):
         category=category,
         inferences=json.dumps(inferences, indent=2)
     )
-    return call_api(prompt, dry_run=dry_run)
+    sensitive = (path_is_private(inferences_dir)
+                 or category.strip("/").split("/")[0] in PRIVATE_DOMAINS)
+    return call_api(prompt, dry_run=dry_run, sensitive=sensitive)
 
 
 def reify_domain_voice(inferences_dir, domain_name=None, dry_run=False):
@@ -336,7 +348,8 @@ def reify_domain_voice(inferences_dir, domain_name=None, dry_run=False):
         category=domain_name,
         inferences=json.dumps(inferences, indent=2)
     )
-    return call_api(prompt, dry_run=dry_run)
+    sensitive = path_is_private(d) or domain_name in PRIVATE_DOMAINS
+    return call_api(prompt, dry_run=dry_run, sensitive=sensitive)
 
 
 def usage():
@@ -358,6 +371,8 @@ def main():
         usage()
 
     dry_run = args.dry_run
+    sensitive = (any(path_is_private(p) for p in args.paths)
+                 or (bool(args.voice) and path_is_private(args.dir)))
 
     if args.voice:
         text = reify_voice(args.voice, inferences_dir=args.dir, dry_run=dry_run)
@@ -374,7 +389,7 @@ def main():
         if not inf_a or not inf_b:
             print("Error: could not read one or both inference files.")
             sys.exit(1)
-        text = reify_synthesize(inf_a, inf_b, dry_run=dry_run)
+        text = reify_synthesize(inf_a, inf_b, dry_run=dry_run, sensitive=sensitive)
         print(f"[synthesis: {inf_a['id']} + {inf_b['id']}]\n")
         print(text)
         return
@@ -384,7 +399,7 @@ def main():
         if not inf:
             print(f"Error: could not read {args.paths[0]}")
             sys.exit(1)
-        text = reify_single(inf, dry_run=dry_run)
+        text = reify_single(inf, dry_run=dry_run, sensitive=sensitive)
         print(f"[reify: {inf['id']}  tension: {_tension_for_prompt(inf) or 'unmeasured'}]\n")
         print(text)
         return
@@ -410,3 +425,4 @@ if __name__ == "__main__":
 # llm: claude-opus-5-5 | 2026-10-30 | repos/vivify-operators/reify.py | read_json(..., missing_ok=True) where a missing file means empty (read_json now raises by default)
 # llm: claude-opus-5-5 | 2026-12-08 | vivify-operators/reify.py | REIFY_PROMPT: first person is the recorded teller; the child's own words stay the child's (round trip lost the child's voice to a parent or judge in 7-9 of 23, Codex-scored)
 # llm: claude-opus-5-5 | 2026-12-20 | repos/vivify-operators/reify.py | JUDGEMENT_RULE added to all reify passes via _shared_rules(): judgements stay with whoever made them (said as what the record shows), and no invented quotations, interviews, hearings, testimony, reports, files or decisions; from voice chain 01, on John's word
+# llm: claude-opus-5-5 | 2026-12-22 | vivify-operators/reify.py | material from a private folder or domain goes through the privacy gate (sensitive=True); published material unchanged; restart exception on John's word, found by Gemini (AI Studio)
